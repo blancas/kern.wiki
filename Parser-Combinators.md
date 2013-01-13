@@ -1,0 +1,1 @@
+A parser combinator take one or more parsers and controls how, or whether, each parser is applied for a the work it does. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
