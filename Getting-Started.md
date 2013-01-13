@@ -101,7 +101,7 @@ Function `print-error` takes the parser state record and prints error messages l
 ;; line 1 column 1
 ;; unexpected \x
 ;; expecting digit
-
+```
 Function `value` works similarly to `parse` but returns the `:value` field of the resulting state record. If there is an error it returns nil. There's no similar function for file input, but you can just do `(value p (slurp "file"))`.
 ```clojure
 (value (many letter) "qwerty")
