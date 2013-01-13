@@ -84,16 +84,25 @@ The string *abc* may be parsed whole or per-character as needed.
 ```
 The combinator `many` will apply the given parser zero or more times on the input for as long as it succeeds. The parser `token*` expects to find the given string as a prefix of the input, whether or not the string is a whole word.
 
-Function `parse` works like `run` but returns the parser's state record directly. It is intended for use in client code, though it can also be used at the repl. Its companion function `parse-file` takes a filename and an optional encoding string (which also defaults to UTF-8).
+Function `parse` works like `run` but returns the parser's state record. Its companion function `parse-file` takes a filename and an optional encoding string (which also defaults to UTF-8). Checking the `:ok` field is the proper way to determine success or failure. Use the `:value` selector to get the parser's result.
 ```clojure
-(let [st (parse (many letter) "abc")]
-  (when (:ok st) "good!"))
-;; "good!"
-(let [st (parse-file (many letter) "file")]
-  (when (:ok st) "good!"))
-;; "good!"
+(let [st (parse (token* "abc") "abc")]
+  (when (:ok st) (str "got " (:value st))))
+;; "got abc"
+(let [st (parse-file (token* "abc") "file")]
+  (when (:ok st) (str "got " (:value st))))
+;; "got abc"
 ```
-Function `value` works similarly to `parse` but returns the `:value` field of the resulting state record. If there is an error it returns nil. Notice that nil may also be a valid result from a parser, so to be safe, check the `:ok` field for success or failure. There's no similar function for file input, but you can just do `(value p (slurp "file"))`.
+Function `print-error` takes the parser state record and prints error messages like `run` does. The result of this function may also be stored into a string with the function `with-out-str`.
+```clojure
+(let [st (parse digit "x")]
+  (when-not (:ok st)
+    (print-error st)))
+;; line 1 column 1
+;; unexpected \x
+;; expecting digit
+
+Function `value` works similarly to `parse` but returns the `:value` field of the resulting state record. If there is an error it returns nil. There's no similar function for file input, but you can just do `(value p (slurp "file"))`.
 ```clojure
 (value (many letter) "qwerty")
 ;; [\q \w \e \r \t \y]
