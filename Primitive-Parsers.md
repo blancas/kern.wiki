@@ -80,3 +80,31 @@ We call primitive parsers those that process a single character or word. These p
 ;; unexpected /
 ;; expecting end of foobar
 ```
+`one-of*` accepts one of the characters in the supplied string.
+```clojure
+(run (one-of* "xyz") "zap")  ;; \\z
+```
+`none-of*` accepts any character other than those in the supplied string.
+```clojure
+(run (none-of* "xyz") "foo")  ;; \\f
+```
+`new-line*` succeeds if the next character is \\n.
+```clojure
+(run new-line* "\n/**/") ;; \\newline
+```
+`eof` succeeds if the input sequence is empty.
+```clojure
+(run (<*> letter digit eof) "U2") ;; [\\U \\2 nil]
+```
+`field*` parses an unquoted string delimited by any character in the supplied string.
+```clojure
+(run (field* ",;") "California,") ;; "California"
+```
+`split-on` splits the input text on whitespace or any of the characters in the supplied string.
+```clojure
+(run (split-on ",./") "Now, is the time")  ;; ["Now" "is the time"]
+```
+`split` splits the input text on whitespace.
+```clojure
+(run split "Now is the time")  ;; ["Now" "is the time"]
+```
