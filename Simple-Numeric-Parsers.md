@@ -1,4 +1,4 @@
-Numeric parsers return values of the appropriate numeric type, not strings. These parsers support fewer numeric formats than those in the `lexer` namespace and won't skip over whitespace or comments. As such, they're intended for data formats or as lower-level support functions.
+Numeric parsers return values of the appropriate numeric type, not strings. These parsers support fewer numeric formats than those in the `lexer` namespace and won't skip over whitespace or comments. As such, they're intended for data formats or as lower-level support functions. The following sample usage calls function `value`, which returns the actual number.
 
 `dec-num` parsers a decimal integer and returns a boxed long.
 ```clojure
