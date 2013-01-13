@@ -2,23 +2,23 @@ We call primitive parsers those that process a single character or word. These p
 
 `any-char` accepts the next character in the input.
 ```clojure
-(run any-char "x")  ;; \x
+(run any-char "x")  ;; \\x
 ```
 `letter` accepts any lowercase or uppercase letter.
 ```clojure
-(run letter "z")  ;; \z
+(run letter "z")  ;; \\z
 ```
 `lower` accepts any lowercase letter.
 ```clojure
-(run lower "a")  ;; \a
+(run lower "a")  ;; \\a
 ```
 `upper` accepts any uppercase letter.
 ```clojure
-(run upper "M")  ;; \M
+(run upper "M")  ;; \\M
 ```
 `white-space` accepts a whitespace character.
 ```clojure
-(run white-space "\t")  ;; \tab
+(run white-space "\t")  ;; \\tab
 ```
 `space` accepts a space character.
 ```clojure
@@ -26,21 +26,21 @@ We call primitive parsers those that process a single character or word. These p
 ```
 `tab` accepts a tab character.
 ```clojure
-(run tab "\t")  ;; \tab
+(run tab "\t")  ;; \\tab
 ```
 `digit` accepts a decimal digit character.
 ```clojure
-(run digit "9")  ;; \9
+(run digit "9")  ;; \\9
 ```
 `hex-digit` accepts a hex digit character.
 ```clojure
-(run hex-digit "F")  ;; \F
+(run hex-digit "F")  ;; \\F
 ```
 `oct-digit` accepts an octal digit character.
 ```clojure
-(run oct-digit "7")  ;; \7
+(run oct-digit "7")  ;; \\7
 ```
 `alpha-num` accepts any letter or digit.
 ```clojure
-(run (many alpha-num) "9A")  ;; [\9 \A]
+(run (many alpha-num) "9A")  ;; [\\9 \\A]
 ```
