@@ -1,4 +1,4 @@
-We call primitive parsers those that process a single character or word. These parsers are building the blocks of the parser combinators, some of which we'll also see in this tutorial since not much can be done without them. The following sample usage uses `run` for easy testing at the repl; thus the result after the semicolons is what the function prints, not what it returns.
+We call primitive parsers those that process a single character or word. These parsers are building the blocks of the more elaborate predefined parsers and those built by client code. Typically they're arguments in calls to parser combinators. The following sample usage uses `run` for easy testing at the repl; thus the result after the semicolons is what the function prints, not what it returns.
 
 `any-char` accepts the next character in the input.
 ```clojure
