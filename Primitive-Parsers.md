@@ -1,4 +1,4 @@
-We call primitive parsers those that process a single character or word. These parsers are building the blocks of the parser combinators, some of which we'll also see in this tutorial since not much can be done without them.
+We call primitive parsers those that process a single character or word. These parsers are building the blocks of the parser combinators, some of which we'll also see in this tutorial since not much can be done without them. The following sample usage uses `run` for easy testing at the repl; thus the result after the semicolons is what the function prints, not what it returns.
 
 `any-char` accepts the next character in the input.
 ```clojure
@@ -28,19 +28,55 @@ We call primitive parsers those that process a single character or word. These p
 ```clojure
 (run tab "\t")  ;; \\tab
 ```
-`digit` accepts a decimal digit character.
+`digit` accepts a decimal digit character \\0 to \\9.
 ```clojure
 (run digit "9")  ;; \\9
 ```
-`hex-digit` accepts a hex digit character.
+`hex-digit` accepts a hex digit character \\0 to \\9, \\A, \\B, \\C, \\D, \\E, \\F.
 ```clojure
 (run hex-digit "F")  ;; \\F
 ```
-`oct-digit` accepts an octal digit character.
+`oct-digit` accepts an octal digit character \\0 to \\7.
 ```clojure
 (run oct-digit "7")  ;; \\7
 ```
 `alpha-num` accepts any letter or digit.
 ```clojure
 (run (many alpha-num) "9A")  ;; [\\9 \\A]
+```
+`sym*` accepts a specific character.
+```clojure
+(run (sym* \x) "x")  ;; \\x
+```
+`sym-` accepts a specific character; not case-sensitive.
+```clojure
+(run (sym* \x) "X")  ;; \\x
+```
+`token*` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
+```clojure
+(run (token* "foo") "football")  ;; "foo"
+(run (token* "foo" "bar" "baz") "bazaar")  ;; "baz"
+```
+`token-` is a version of `token*` that is not case-sensitive.
+```clojure
+(run (token- "foo") "FOOTBALL")  ;; "foo"
+(run (token- "foo" "bar" "baz") "BaZaAr")  ;; "baz"
+```
+`word*` works like `token*` but lets you specify what not to accept as delimiters.
+```clojure
+(run (word* (one-of* "|-/") "foobar") "foobar*")  ;; "foobar"
+(run (word* (one-of* "|-/") "football" "foobar") "foobar*")  ;; "foobar"
+(run (word* (one-of* "|-/") "foobar") "foobar/")
+;; line 1 column 8
+;; unexpected /
+;; expecting end of foobar
+```
+`word-` is a version of `word*` that is not case-sensitive.
+```clojure
+(run (word- (one-of* "|-/") "foobar") "FooBar*")  ;; "foobar"
+(run (word- (one-of* "|-/") "football" "foobar") "FOOBAR*")  ;; "foobar"
+(run (word- (one-of* "|-/") "foobar") "FoObAr/")
+;; line 1 column 8
+;; unexpected /
+;; expecting end of foobar
 ```
