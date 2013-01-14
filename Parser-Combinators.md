@@ -25,7 +25,7 @@ A parser combinator takes one or more parsers and controls how, or whether, each
 ```clojure
 (run (<$> #(* % %) dec-num) "12")  ;; 144
 ```
-`<*>` Applies two or more parsers in sequence; returns a vector of the results.
+`<*>` Applies two or more parsers in sequence; returns the results in a vector.
 ```clojure
 (run (<*> dec-num tab oct-num tab hex-num) "737\t747\tA340")  ;; [737 \\tab 487 \\tab 41792]
 ```
