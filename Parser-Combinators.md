@@ -4,7 +4,7 @@ A parser combinator takes one or more parsers and controls how, or whether, each
 ```clojure
 (run (skip-ws letter) "\t \n x")  ;; \\x
 ```
-`<|>` allows for alternative parsers to be tried in order, as long as failing parsers don't consume any input. Stops and succeeds with the first parser that succeeds; fails if all alternatives fail or with the first failure that consumes input.
+`<|>` allows for alternative parsers to be tried in order, as long as failing parsers don't consume any input. Stops and succeeds with the first parser that succeeds; fails if all alternatives fail or with the first failing parser that consumes input.
 ```clojure
 (run (<|> digit letter) "x")  ;; \\x
 (run (<|> digit letter) "9")  ;; \\9
