@@ -1,4 +1,4 @@
-A parser combinator takes one or more parsers and controls how, or whether, each parser is applied for a the work it does. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
+A parser combinator takes one or more parsers and controls how, or whether, each parser is applied for the intended work. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
 
 `skip-ws` skips all whitespace characters at the start of the input text.
 ```clojure
