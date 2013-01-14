@@ -33,7 +33,7 @@ A parser combinator takes one or more parsers and controls how, or whether, each
 ```clojure
 (:input (parse (<:> float-num) "5005.a"))  ;; (\\5 \\0 \\0 \\5 \\. \\a)
 ```
-`many` applies a parser zero, one, or more times until it fails. Since this failure tells when to stop, `many` still succeeds.
+`many` applies a parser zero or more times until it fails. Since this failure tells when to stop, `many` still succeeds.
 ```clojure
 (run (many letter) "123")  ;; []
 (run (many letter) "xyz")  ;; [\\x \\y \\z]
