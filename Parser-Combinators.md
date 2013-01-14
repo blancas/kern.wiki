@@ -1,4 +1,4 @@
-A parser combinator take one or more parsers and controls how, or whether, each parser is applied for a the work it does. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
+A parser combinator takes one or more parsers and controls how, or whether, each parser is applied for a the work it does. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
 
 `skip-ws` skips all whitespace characters at the start of the input text.
 ```clojure
@@ -10,7 +10,7 @@ A parser combinator take one or more parsers and controls how, or whether, each 
 (run (<|> digit letter) "9")  ;; \\9
 (run (<|> digit letter tab) "?")
 ;; line 1 column 1
-;; unexpected \?
+;; unexpected \\?
 ;; expecting digit, letter or tab
 ```
 `>>` applies one or more parsers; keeps only the last result.
@@ -31,9 +31,10 @@ A parser combinator take one or more parsers and controls how, or whether, each 
 ```
 `<:>` Look-ahead parser; on failure it returns the parser state as having consumed no input.
 ```clojure
-(:input (parse (<:> float-num) "5005.a"))  ;; (\5 \0 \0 \5 \. \a)
+(:input (parse (<:> float-num) "5005.a"))  ;; (\\5 \\0 \\0 \\5 \\. \\a)
 ```
 `many` applies a parser zero, one, or more times until it fails. Since this failure tells when to stop, `many` still succeeds.
+```clojure
 (run (many letter) "123")  ;; []
 (run (many letter) "xyz")  ;; [\\x \\y \\z]
 ```
@@ -42,15 +43,15 @@ A parser combinator take one or more parsers and controls how, or whether, each 
 (run (many1 letter) "xyz")  ;; [\\x \\y \\z]
 (run (many1 letter) "123")
 ;; line 1 column 1
-;; unexpected \1
+;; unexpected \\1
 ;; expecting letter
 ```
 `optional` succeeds if the supplied parser succeeds or if it fails consuming no input.
 ```clojure
-(run (<+> (optional (sym* \-)) dec-num) "-45")  ;; "-45" `optional` succeeds
-(run (<+> (optional (sym* \-)) dec-num) "45")   ;; "45"  `optional` fails, consumes no input
-(run (<+> (optional float-num) letter) "45.A")  ;; `optional` fails, consumes input
+(run (<+> (optional (sym* \-)) dec-num) "-45")  ;; "-45" optional succeeds
+(run (<+> (optional (sym* \-)) dec-num) "45")   ;; "45"  optional fails, consumes no input
+(run (<+> (optional float-num) letter) "45.A")  ;; optional fails, consumes input
 ;; line 1 column 4
-;; unexpected \A
+;; unexpected \\A
 ;; expecting digit
 ```
