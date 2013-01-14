@@ -55,3 +55,82 @@ A parser combinator takes one or more parsers and controls how, or whether, each
 ;; unexpected \\A
 ;; expecting digit
 ```
+`option` applies the given parser; if it fails without consuming input it returns a parser state whose value is the supplied default value.
+```clojure
+(run (option 3.1416 float-num) "foo")  ;; 3.1416
+```
+`skip` applies one or more parsers and ignores their results; it just returns nil.
+```clojure
+(run (skip letter digit letter digit) "A5E8")  ;; nil
+```
+`skip-many` applies a parser zero or more times and returns nil.
+```clojure
+(run (skip-many letter) "xyz")  ;; nil
+```
+`skip-many1` applies a parser one or more times and returns nil.
+```clojure
+(run (skip-many1 letter) "xyz")  ;; nil
+(run (skip-many1 letter) "123")
+;; line 1 column 1
+;; unexpected \\1
+;; expecting letter
+```
+`sep-by` applies a parser zero or more times separated by the application of another parser.
+```clojure
+(run (sep-by (sym* \\&) (many1 letter)) "a&bb&ccc&ddd")  ;; [[\\a] [\\b \\b] [\\c \\c \\c] [\\d \\d \\d]]
+```
+`sep-by1` applies a parser one or more times separated by the application of another parser.
+```clojure
+(run (sep-by1 (sym* \\&) (many1 letter)) "a&bb&ccc&ddd")  ;; [[\\a] [\\b \\b] [\\c \\c \\c] [\\d \\d \\d]]
+(run (sep-by1 (sym* \\&) (many1 letter)) "0&bb&ccc&ddd")
+;; line 1 column 1
+;; unexpected \\0
+;; expecting letter
+```
+`end-by` applies a parser zero or more times separated and ended by the application of another parser.
+```clojure
+(run (end-by (sym* \\&) (many1 letter)) "a&bb&ccc&")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+```
+`end-by1` applies a parser one or more times separated and ended by the application of another parser.
+```clojure
+(run (end-by1 (sym* \\&) (many1 letter)) "a&bb&ccc&")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+(run (end-by1 (sym* \\&) (many1 letter)) "0&bb&ccc")
+;; line 1 column 1
+;; unexpected \\0
+;; expecting letter
+```
+`sep-end-by` applies a parser zero or more times separated and optionally ended by the application of another parser.
+```clojure
+(run (sep-end-by (sym* \\&) (many1 letter)) "0&bb&ccc")  ;; []
+(run (sep-end-by (sym* \\&) (many1 letter)) "a&bb&ccc")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+(run (sep-end-by (sym* \\&) (many1 letter)) "a&bb&ccc&")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+```
+`sep-end-by1` applies a parser one or more times separated and optionally ended by the application of another parser.
+```clojure
+(run (sep-end-by1 (sym* \\&) (many1 letter)) "a&bb&ccc")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+(run (sep-end-by1 (sym* \\&) (many1 letter)) "a&bb&ccc&")  ;; [[\\a] [\\b \\b] [\\c \\c \\c]]
+(run (sep-end-by1 (sym* \\&) (many1 letter)) "0&bb&ccc") 
+;; line 1 column 1
+;; unexpected \\0
+;; expecting letter
+```
+`between` applies a third parser between the first and the second.
+```clojure
+(run (between (sym \\() (sym \\)) dec-num) "(1984)")  ;; 1984
+```
+`times` applies a parser the given number of times.
+```clojure
+(run (times 3 letter) "xyz")  ;; [\\x \\y \\z]
+```
+`not-followed-by` succeeds only if the supplied parser fails.
+```clojure
+(run (<*> dec-num (not-followed-by letter)) "737-3")  ;; [737 nil]
+```
+`many-till` applies a parser zero or more times while trying a second one until it fails. `many-till`, however, always succeeds.
+```clojure
+(run (many-till letter digit) "abcdefg9")  ;; [\\a \\b \\c \\d \\e \\f \\g]
+```
+`<+>` applies one or more parsers; then flattens and concatenates their results into a string.
+```clojure
+(run (<+> letter (many alpha-num)) "a177")  ;; "a177"
+```
