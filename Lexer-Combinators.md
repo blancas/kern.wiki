@@ -68,6 +68,113 @@ The following sample usage follows the Java language specifications; the parsers
 ```clojure
 (run (field ",") "now is the time, --")  ;; "now is the time"
 ```
+`char-lit` parses a character literal according to the style setting. The common syntax is a symbol in single quotes with common escape codes, plus additional escapes from each language.
 
+<table>
+<tr><td>Common</td><td>\b \t \n \f \r \' \" \/</td></tr>
+<tr><td>C</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
+<tr><td>Java</td><td>\0ooo \unnnn</td></tr>
+<tr><td>Haskell</td><td>\nnnn \onnnn \xnnnn</td></tr>
+<tr><td>Shell</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
+</table>
 
+```clojue
+(run char-lit "'^'")  ;; \\^
+```
+`string-lit` parses a string literal according to the style setting. The common syntax is a symbol in double quotes with common escape codes, plus additional escapes from each language.
+
+<table>
+<tr><td>Common</td><td>\b \t \n \f \r \' \" \/</td></tr>
+<tr><td>C</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
+<tr><td>Java</td><td>\0ooo \unnnn</td></tr>
+<tr><td>Haskell</td><td>\nnnn \onnnn \xnnnn</td></tr>
+<tr><td>Shell</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
+</table>
+
+```clojue
+(run string-lit "\"hello, world\"")  ;; "hello, world"
+```
+`dec-lit` parses a decimal number as a Long or BigInt depending on the magnitude or if it ends with N.
+```clojure
+(run dec-lit "1984") ;; 1984
+```
+
+`oct-lit` parses an octal number as a Long or BigInt depending on the magnitude or if it ends with N.
+```clojure
+(run oct-lit "0644") ;; 420
+```
+`hex-lit` parses a hex number as a Long or BigInt depending on the magnitude or if it ends with N.
+```clojure
+(run hex-lit "0xCAFE") ;; 51966
+```
+`float-lit` parses a floating-point number as Double or BigDecimal depending on the magnitude or if it ends with M. It cannot start with a period. The first period found must be followed by at least one digit.
+```clojure
+(run float-lit "3.1415927")  ;; 3.1415927
+```
+`bool-lit` parses the values *true* or *false*; it's configurable with :case-sensitive.
+```clojure
+(run bool-lit "true statement")  ;; true
+```
+`nil-lit` parses the values *null* or *nil* and returns *nil*; it's configurable with :case-sensitive.
+```clojure
+(run nil-lit "null, 0]")  ;; nil
+```
+`parens` applies the supplied parser, skipping over opening and closing parenthesis in the input.
+```clojure
+(run (parens dec-lit) "( 747 )")  ;; 747
+```
+`braces` applies the supplied parser, skipping over opening and closing braces in the input.
+```clojure
+(run (braces dec-lit) "{ 747 }")  ;; 747
+```
+`angles` applies the supplied parser, skipping over opening and closing angle brackets in the input.
+```clojure
+(run (angles dec-lit) "< 747 >")  ;; 747
+```
+`brackets` applies the supplied parser, skipping over opening and closing brackets in the input.
+```clojure
+(run (brackets dec-lit) "[ 747 ]")  ;; 747
+```
+`semi` accepts a semicolon.
+```clojure
+(run semi "; /* end of stmt */")  ;; \\;
+```
+`comma` accepts a comma.
+```clojure
+(run comma ", /* next! */")  ;; \\,
+```
+`colon` accepts a colon.
+```clojure
+(run colon ": /* here we go */")  ;; \\:
+```
+`dot` accepts a dot.
+```clojure
+(run dot ". /* that's it */")  ;; \\.
+```
+`semi-sep` applies the supplied parser zero or more times, skiping over separating semicolons.
+```clojure
+(run (semi-sep dec-num) "xyz")  ;; []
+(run (semi-sep dec-num) "1;2;3;4;5")  ;; [1 2 3 4 5]
+```
+`semi-sep1` applies the supplied parser one or more times, skiping over separating semicolons.
+```clojure
+(run (semi-sep1 dec-num) "1;2;3;4;5")  ;; [1 2 3 4 5]
+(run (semi-sep1 dec-num) "xyz")
+;; line 1 column 1
+;; unexpected \x
+;; expecting decimal literal
+```
+`comma-sep` applies the supplied parser zero or more times, skiping over separating commas.
+```clojure
+(run (comma-sep dec-num) "xyz")  ;; []
+(run (comma-sep dec-num) "1,2,3,4,5")  ;; [1 2 3 4 5]
+```
+`comma-sep1` applies the supplied parser one or more times, skiping over separating commas.
+```clojure
+(run (comma-sep1 dec-num) "1,2,3,4,5")  ;; [1 2 3 4 5]
+(run (comma-sep1 dec-num) "xyz")
+;; line 1 column 1
+;; unexpected \x
+;; expecting decimal literal
+```
 
