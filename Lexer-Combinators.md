@@ -81,7 +81,7 @@ The following sample usage follows the Java language specifications; the parsers
 ```clojue
 (run char-lit "'^'")  ;; \\^
 ```
-`string-lit` parses a string literal according to the style setting. The common syntax is a symbol in double quotes with common escape codes, plus additional escapes from each language.
+`string-lit` parses a string literal according to the style setting. The common syntax is any number of characters (can be zero) in double quotes with common escape codes, plus additional escapes from each language.
 
 <table>
 <tr><td>Common</td><td>\b \t \n \f \r \' \" \/</td></tr>
