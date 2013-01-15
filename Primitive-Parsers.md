@@ -1,5 +1,22 @@
 Primitive parsers process a single character or word at the very start of the input text. These parsers are building the blocks of the more elaborate predefined parsers and those built by client code. Typically they're arguments in calls to parser combinators. The following sample usage uses `run` for easy testing at the repl; thus the result after the semicolons is what the function prints, not what it returns.
 
+`return` always succeeds, producing the supplied value.
+```clojure
+(run (return "foo") "xyz")  ;; "foo"
+```
+`fail` fails with the supplied error message.
+(:ok (parse (fail "foo") "xyz"))  ;; false
+(run (fail "this is bad") "xyz")
+;; line 1 column 1
+;; this is bad
+```
+`satisfy` applies the supplied predicate on the first character in the input, which determines success or failure.
+```clojure
+(run (satisfy #(= \\x %)) "xyz")  ;; \\x
+(run (satisfy #(= \\x %)) "Z")
+;; line 1 column 1
+;; unexpected \\Z
+```
 `any-char` accepts the next character in the input.
 ```clojure
 (run any-char "x")  ;; \\x
