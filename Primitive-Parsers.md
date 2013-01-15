@@ -5,6 +5,7 @@ Primitive parsers process a single character or word at the very start of the in
 (run (return "foo") "xyz")  ;; "foo"
 ```
 `fail` fails with the supplied error message.
+```clojure
 (:ok (parse (fail "foo") "xyz"))  ;; false
 (run (fail "this is bad") "xyz")
 ;; line 1 column 1
