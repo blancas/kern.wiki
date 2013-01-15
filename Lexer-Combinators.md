@@ -17,7 +17,7 @@ Because of differences between languages or even personal preferences, the lexer
 
 The library can be configured by setting any of the above fields in a definition record and calling a function that return the configured functions. To make this process easier, there are predefined namespaces with configurations that comply with C, Java, Haskell, and the Shell, plus a basic one that supports no comments.
 
-The following sample usage follows the Java specifications for literals and comments; the parser are defined in the namespace `blancas.kern.lexer.java-style`. Note that most of these parsers are more capable versions of primitive parsers and combinators in the `blancas.kern.core` namespace.
+The following sample usage follows the Java specifications for literals and comments; the parser are defined in the namespace `blancas.kern.lexer.java-style`. Note that most of these parsers are more capable versions of primitive parsers and combinators in the `blancas.kern.core` namespace. Though they look very similar, the lexer parsers skip over whitespace and comments, and can be case or non-case sensitive.
 
 `trim` removes any leading whitespace and comments.
 ```clojure
@@ -41,4 +41,33 @@ The following sample usage follows the Java specifications for literals and comm
 ```clojure
 (run (one-of "$@*") "@ref")  ;; \\@
 ```
+`none-of` succeeds if the next character is not in the supplied string.
+```clojure
+(run (one-of "$@*") "#ref")  ;; \\#
+```
+`token` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
+```clojure
+(run (token "foo") "football")  ;; "foo"
+(run (token "foo" "bar" "baz") "bazaar")  ;; "baz"
+```
+`word` works like `token` but must be delimited by any character other than alphanumeric.
+```clojure
+(run (word "foobar") "foobar*")  ;; "foobar"
+(run (word "football" "foobar") "foobar*")  ;; "foobar"
+(run (word "foo") "football")
+;; line 1 column 5
+;; unexpected t
+;; expecting end of foo
+```
+`identifier` parses an unquoted string that must start with a letter, followed by alphanumeric characters and delimited by any other characters; the comparisons are case-sensitive. Note that this parser may be customized to reject words in :reserved-names, but the Java style defines none.
+```clojure
+(run identifier "counter")  ;; "counter"
+(run identifier "A100")  ;; "A100"
+```
+`field` parses unquoted text terminated by any character in the supplied string.
+```clojure
+(run (field ",") "now is the time, --")  ;; "now is the time"
+```
+
+
 
