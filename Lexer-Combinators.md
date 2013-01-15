@@ -59,7 +59,7 @@ The following sample usage follows the Java language specifications; the parsers
 ;; unexpected t
 ;; expecting end of foo
 ```
-`identifier` parses an unquoted string that must start with a letter, followed by alphanumeric characters and delimited by any other characters; the comparisons are case-sensitive. Note that this parser may be customized to reject words in :reserved-names, but the Java style defines none.
+`identifier` parses an unquoted string that must start with a letter, followed by alphanumeric characters and delimited by any other type of character. The comparisons are case-sensitive in the Java style, though the parser works according to the setting :case-sensitive. Note that this parser may be customized to reject words in :reserved-names, but the Java style defines no such words.
 ```clojure
 (run identifier "counter")  ;; "counter"
 (run identifier "A100")  ;; "A100"
@@ -92,7 +92,7 @@ The following sample usage follows the Java language specifications; the parsers
 </table>
 
 ```clojue
-(run string-lit "\"hello, world\"")  ;; "hello, world"
+(run string-lit "\\"hello, world\\"")  ;; "hello, world"
 ```
 `dec-lit` parses a decimal number as a Long or BigInt depending on the magnitude or if it ends with N.
 ```clojure
