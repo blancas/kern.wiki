@@ -4,6 +4,7 @@
 * [[Primitive Parsers]]
 * [[Simple Numeric Parsers]]
 * [[Parser Combinators]]
+* [[Lexer Combinators]]
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
