@@ -1,7 +1,6 @@
 In this tutorial we'll write a custom parser for a function call in the following form:
 
     funcall ::=  fname '(' (arg (, arg)*)* ')' ';'
-
     arg ::=  number | boolean
 
 The result of the parsing should be a map with the following structure:
