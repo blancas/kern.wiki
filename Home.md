@@ -6,6 +6,10 @@
 * [[Parser Combinators]]
 * [[Lexer Combinators]]
 
+## Tutorials
+
+* [[Writing your first parser]]
+
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
 * [[CVS Data with typed fields|https://github.com/blancas/kern/blob/master/src/main/resources/csv1.clj]]
