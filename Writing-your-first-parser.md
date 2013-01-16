@@ -27,7 +27,7 @@ You may have seen the usage of the sequencing parser `<*>`. As a reminder:
 ```clojure
 (run (<*> upper digit) "U2")  ;; [\\U \\2]
 ```
-While this works, it's difficult to grab the results when there's more input to parse. What we really need is a couple of things. One is a way to sequence helper parsers and access their results directly. The other is a way to prepare our parser's result value. The second part is easier: use the `return` parser, which always produces what is given. The first one is done with special bindings.
+While this works, it's difficult to grab the results when there's more input to parse. What we really need is a couple of things. One is a way to sequence helper parsers and access their results directly. The other is a way to prepare our parser's result value. The second one is easy: use the `return` parser, which is a parser-state constructor. The first one is done with special type of binding provided by the `bind` form the Kern core namespace.
 
 Instead of listing a sequence of parsers, we use a syntax similar to that of `let`. To illustrate the sample above, we could do:
 ```clojure
@@ -120,4 +120,4 @@ Though correct, the diagnostic could be more comprehensive and not too focused o
 ;; unexpected \;
 ;; expecting the argument list
 ```
-Note that the run command is convenient for trying out your code at the repl, but calls to `funcall` in a program are done with `parse` or `value`.
+Note that the run command is convenient for trying out your code at the repl, but calls to `funcall` in a program are done with `parse` or `value`, which return the parser state or the parsed value, respectively.
