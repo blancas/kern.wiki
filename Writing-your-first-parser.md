@@ -2,7 +2,7 @@ In this tutorial we'll write a custom parser for a function call in the followin
 
     funcall ::=  fname '(' (arg (, arg)*)* ')' ';'
 
-    arg ::=  string | number | boolean
+    arg ::=  number | boolean
 
 The result of the parsing should be a map with the following structure:
 
@@ -12,7 +12,7 @@ We want to allow for whitespace and comments, so we'll use the C-style lexer.
 
 ```clojure
 (use '[blancas.kern.core]
-      '[blancas.kern.lexer.c-style])
+     '[blancas.kern.lexer.c-style])
 ```
 By convention, Kern parsers that don't take any arguments are defined with `def` to save typing and avoid clutter, so that's how we'll define our parser. Fortunately, the lexer library offers parsers for all the parts of the syntax; our job is to put it together in a sequence.
 
@@ -43,4 +43,37 @@ This is similar to the above, but we specify that the result of the parser `uppe
     (return (str "first " x " then " y)))
   "U2")
 ;; "first U then 2"
+```
+
+## Parser funcall
+We now have enough to get started writing our parser. First the name:
+```clojure
+(def funcall
+  "Parser a function call."
+  (bind [name identifier]
+    (return {:fname name})))
+
+(run funcall "foo")  ;; {:fname "foo"}
+```
+Now we add the ability to parse an argument in any of the three types by adding another parser bound to a variable to capture the value. The parser `parens` expects parenthesis in the input; the parser `<|>` offers a choice for what the input can be parse into.
+```clojure
+(def funcall
+  "Parser a function call."
+  (bind [name identifier
+         lst (parens (<|> float-lit bool-lit))]
+    (return {:fname name :args lst})))
+
+(run funcall "foo(747)")  ;; {:fname "foo", :args 747.0}
+(run funcall "foo(false)")  ;; {:fname "foo", :args false}
+```
+Last, we add the ability to parser multiple arguments using `comma-sep`.
+```clojure
+(def funcall
+  "Parser a function call."
+  (bind [name identifier
+         lst (parens (comma-sep (<|> float-lit bool-lit)))]
+    (return {:fname name :args lst})))
+
+(run funcall "foo(747, 0, true)")
+;; {:fname "foo", :args [747.0 0.0 true]}
 ```
