@@ -15,10 +15,10 @@ We want to allow for whitespace and comments, so we'll use the C-style lexer.
 ```
 By convention, Kern parsers that don't take any arguments are defined with `def` to save typing and avoid clutter, so that's how we'll define our parser. Fortunately, the lexer library offers parsers for all the parts of the syntax; our job is to put it together in a sequence.
 
-`identifier` parses the function name.
-`parens` parses input in parenthesis, like our argument list.
-`comma-sep` parses a comma-separated list of items.
-`semi` parses a semicolon.
+* `identifier` parses the function name.
+* `parens` parses input in parenthesis, like our argument list.
+* `comma-sep` parses a comma-separated list of items.
+* `semi` parses a semicolon.
 
 ## Sequencing and Binding
 
