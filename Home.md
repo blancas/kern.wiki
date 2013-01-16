@@ -4,7 +4,7 @@
 * [[Primitive Parsers]]
 * [[Simple Numeric Parsers]]
 * [[Parser Combinators]]
-* [[Lexer Combinators]]
+* [[Lexer Library]]
 
 ## Tutorials
 
