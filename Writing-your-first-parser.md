@@ -77,3 +77,12 @@ Last, we add the ability to parser multiple arguments using `comma-sep`.
 (run funcall "foo(747, 0, true)")
 ;; {:fname "foo", :args [747.0 0.0 true]}
 ```
+
+## Error Handling
+
+(run funcall "foo")
+line 1 column 4
+unexpected end of input
+expecting \(
+
+WANT expecting Argument list
