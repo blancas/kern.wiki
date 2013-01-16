@@ -46,10 +46,11 @@ This is similar to the above, but we specify that the result of the parser `uppe
 ```
 
 ## Parser funcall
+
 We now have enough to get started writing our parser. First the name:
 ```clojure
 (def funcall
-  "Parser a function call."
+  "Parses a function call."
   (bind [name identifier]
     (return {:fname name})))
 
@@ -58,7 +59,7 @@ We now have enough to get started writing our parser. First the name:
 Now we add the ability to parse an argument in any of the three types by adding another parser bound to a variable to capture the value. The parser `parens` expects parenthesis in the input; the parser `<|>` offers a choice for what the input can be parse into.
 ```clojure
 (def funcall
-  "Parser a function call."
+  "Parses a function call."
   (bind [name identifier
          lst (parens (<|> float-lit bool-lit))]
     (return {:fname name :args lst})))
@@ -66,10 +67,10 @@ Now we add the ability to parse an argument in any of the three types by adding 
 (run funcall "foo(747)")  ;; {:fname "foo", :args 747.0}
 (run funcall "foo(false)")  ;; {:fname "foo", :args false}
 ```
-Last, we add the ability to parser multiple arguments using `comma-sep`.
+Next, we add the ability to parser multiple arguments using `comma-sep`.
 ```clojure
 (def funcall
-  "Parser a function call."
+  "Parses a function call."
   (bind [name identifier
          lst (parens (comma-sep (<|> float-lit bool-lit)))]
     (return {:fname name :args lst})))
@@ -77,12 +78,46 @@ Last, we add the ability to parser multiple arguments using `comma-sep`.
 (run funcall "foo(747, 0, true)")
 ;; {:fname "foo", :args [747.0 0.0 true]}
 ```
+We complete the syntax with the ending semicolon using the lexer parser `semi`. Though we expect a semicolon to follow the argument list, the actual character can be ignored.
+```clojure
+(def funcall
+  "Parses a function call."
+  (bind [name identifier
+         lst (parens (comma-sep (<|> float-lit bool-lit)))
+         _   semi]
+    (return {:fname name :args lst})))
 
-## Error Handling
+(run funcall "foo(747, 0, true);")
+;; {:fname "foo", :args [747.0 0.0 true]}
+```
 
-(run funcall "foo")
-line 1 column 4
-unexpected end of input
-expecting \(
+## Error Diagnostics
 
-WANT expecting Argument list
+We now have a working parser but error diagnostics can be improved. For example, let's see what happens if the argument list is missing.
+```clojure
+(run funcall "foo;")
+;; line 1 column 4
+;; unexpected \\;
+;; expecting \\(
+```
+Though correct, the diagnostic could be more comprehensive and not too focused on the next character. With the combinator `<?>` is possible to override messages of the type *expecting ...* with a better description of the missing part. The requirement is that the parser has not consumed any input, which is the case here. To make our code modular, we'll parse the argument list in helper definition.
+```clojure
+(def arglist
+  "Parses an argument list."
+  (<?> (parens (comma-sep (<|> float-lit bool-lit)))
+       "the argument list"))
+
+(def funcall
+  "Parses a function call."
+  (bind [name identifier  lst arglist  _ semi]
+    (return {:fname name :args lst})))
+
+(run funcall "foo(747, 0, true);")
+;; {:fname "foo", :args [747.0 0.0 true]}
+
+(run funcall "foo;")
+;; line 1 column 4
+;; unexpected \;
+;; expecting the argument list
+```
+Note that the run command is convenient for trying out your code at the repl, but calls to `funcall` in a program are done with `parse` or `value`.
