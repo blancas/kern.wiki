@@ -8,7 +8,7 @@
 
 ## Tutorials
 
-* [[Writing your first parser]]
+* [[Writing a parser: Sequencing, Binding, Diagnostics]]
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
