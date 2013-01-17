@@ -4,7 +4,7 @@ Let's start with this simple text: /Users/blancas/dev/tools. The result should b
 ```clojure
 (>> (sym \\/) (field "/"))
 
-(run (>> (sym \\/) (field "/")) "/Users")  ;; Users
+(run (>> (sym \\/) (field "/")) "/Users")  ;; "Users"
 ```
 Now we an define out operator by repeating the pattern:
 ```clojure
@@ -15,3 +15,6 @@ Now we an define out operator by repeating the pattern:
 (run path "/Users/blancas/dev/tools")  ;; ["Users" "blancas" "dev" "tools"]
 ```
 
+## Collection vs Evaluation
+
+A parser may construct a new value or return a data structure populated with the parsed data. It is possible that both kinds of parsers coexist as parts of a bigger parsing process, which itself may be of either type.
