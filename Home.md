@@ -9,6 +9,7 @@
 ## Tutorials
 
 * [[Writing a parser: Sequencing, Binding, Diagnostics]]
+* [[Control of the Parsing Process]]
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
