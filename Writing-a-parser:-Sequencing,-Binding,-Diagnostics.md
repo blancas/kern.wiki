@@ -43,7 +43,7 @@ This is similar to the above, but we specify that the result of the parser `uppe
   "U2")
 ;; "first U then 2"
 ```
-The above evaluation shows how `bind` sets up a sequence of three parsers: `upper`, `digit` and `return`. It also shows how the parsed values of `upper` and `digit` are bound to x and y, respectively. Thus `bind` is similar to `let`, but its last form must be a parser (i.e., the last one in the sequence).
+The above evaluation shows how `bind` sets up a sequence of three parsers: `upper`, `digit` and `return`. It also shows how the parsed values of `upper` and `digit` are bound to x and y, respectively. Thus `bind` is similar to `let`, but its last form must be a parser (i.e., the last one in the sequence), so that to run parser1 to parserN in sequence we write:
 ```clojure
 (bind [v1 parser1 
        v2 parser2
