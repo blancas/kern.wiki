@@ -15,6 +15,56 @@ Now we an define out operator by repeating the pattern:
 (run path "/Users/blancas/dev/tools")  ;; ["Users" "blancas" "dev" "tools"]
 ```
 
-## Collection and Evaluation
+## Validation
 
-A parser may construct a new value or return a data structure populated with the parsed data. It is possible that both kinds of parsers coexist as parts of a bigger parsing process, which itself may be of either type.
+The binding form lets a parser work with intermediate values that may be validated. These values may be found invalid even if they are syntactically correct. For example, a program may specify that identifiers may not have more than a given number of characters.
+
+```clojure
+(defn name [n]
+  "Parses an identifier of up to n characters."
+  (bind [s identifier]
+    (if (> (count s) n)
+      (fail (format "id %s longer than %d chars" s n))
+      (return s))))
+
+(run (name 8) "A1234567")  ;; "A1234567"
+(run (name 12) "A123456789ABC")
+;; line 1 column 14
+;; id A123456789ABC longer than 12 chars
+```
+
+## Parser Selection
+
+Writing parser is the process of creating a sequence of subordinate parsers. In the above example, the function `name` returns a parser `bind` that sequences sub-parsers `identifier` and either `fail` or `return`, depending on the value of s. We can just as easy branch on two valid values of `s` with different parsers. In the following example will parse the syntax `char (bool | $hex)`:
+```clojure
+(def choice
+  "Has a choice of a boolean or a hex number"
+  (<*> char-lit (<|> bool-lit hex-lit)))
+
+(run choice "'z' true")  ;; [\\z true]
+(run choice "'z' 0xBA")  ;; [\\z 186]
+```
+Now suppose the choice depends on the actual char value: bool for vowels and hex for the rest. Instead of using the choice parser `<|>` we bind the value of the char and branch accordingly.
+```clojure
+(def choice
+  "Has a choice of a boolean or a hex number"
+  (bind [c char-lit]
+    (if ({\\a 1 \\e 2 \\i 3 \\o 4 \\u 5} c)
+      bool-lit 
+      hex-lit)))
+
+(run choice "'o' true")  ;; true
+(run choice "'x' 0xBA")  ;; 186
+```
+If we want to produce a parser that will also return the character read, then we have to return a parser that will collect both values.
+```clojure
+(def choice
+  "Has a choice of a boolean or a hex number"
+  (bind [c char-lit]
+    (if ({\\a 1 \\e 2 \\i 3 \\o 4 \\u 5} c)
+      (bind [b bool-lit] (return [c b])) 
+      (bind [h hex-lit] (return [c h])))))
+
+(run choice "'o' true")  ;; [\\o true]
+(run choice "'x' 0xBA")  ;; [\\x 186]
+```
