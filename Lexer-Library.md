@@ -25,7 +25,9 @@ The following sample usage follows the Java language specifications; the parsers
 ```
 For any text that may contain leading whitespace or comments, use the idiom `(>> trim p)`, which will leave the input ready for the parser *p*.
 ```clojure
-(run (>> trim (brackets (comma-sep dec-lit))) "[1,2,3,4,5,6,7,8,9,10]")
+(run (>> trim (brackets (comma-sep dec-lit))) 
+     "/* Here we go! */ [1,2,3,4,5,6,7,8,9,10]")
+;; [1 2 3 4 5 6 7 8 9 10]
 ```
 `lexeme` applies the supplied parser; then calls `trim` on the input.
 ```clojure
