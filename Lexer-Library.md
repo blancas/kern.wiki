@@ -22,6 +22,7 @@ The following sample usage follows the Java language specifications; the parsers
 (use 'blancas.kern.core
      'blancas.kern.lexer.java-style)
 ```
+
 `trim` removes any leading whitespace and comments.
 ```clojure
 (:input (parse trim "\\n\\n  XYZ"))  ;; (\\X \\Y \\Z)
@@ -68,6 +69,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 ;; unexpected t
 ;; expecting end of foo
 ```
+
 `identifier` parses an unquoted string that must start with a letter, followed by alphanumeric characters and delimited by any other type of character. The comparisons are case-sensitive in the Java style, though the parser works according to the setting :case-sensitive. Note that this parser may be customized to reject words in :reserved-names, but the Java style defines no such words.
 ```clojure
 (run identifier "counter")  ;; "counter"
@@ -87,7 +89,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 <tr><td>Shell</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
 </table>
 
-```clojue
+```clojure
 (run char-lit "'^'")  ;; \\^
 ```
 `string-lit` parses a string literal according to the style setting. The common syntax is any number of characters (can be zero) in double quotes with common escape codes, plus additional escapes from each language.
@@ -100,14 +102,13 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 <tr><td>Shell</td><td>\0ooo \0xnn \unnnnnnnn</td></tr>
 </table>
 
-```clojue
+```clojure
 (run string-lit "\\"hello, world\\"")  ;; "hello, world"
 ```
 `dec-lit` parses a decimal number as a Long or BigInt depending on the magnitude or if it ends with N.
 ```clojure
 (run dec-lit "1984") ;; 1984
 ```
-
 `oct-lit` parses an octal number as a Long or BigInt depending on the magnitude or if it ends with N.
 ```clojure
 (run oct-lit "0644") ;; 420
@@ -170,7 +171,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 (run (semi-sep1 dec-num) "1;2;3;4;5")  ;; [1 2 3 4 5]
 (run (semi-sep1 dec-num) "xyz")
 ;; line 1 column 1
-;; unexpected \x
+;; unexpected \\x
 ;; expecting decimal literal
 ```
 `comma-sep` applies the supplied parser zero or more times, skiping over separating commas.
@@ -183,7 +184,6 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 (run (comma-sep1 dec-num) "1,2,3,4,5")  ;; [1 2 3 4 5]
 (run (comma-sep1 dec-num) "xyz")
 ;; line 1 column 1
-;; unexpected \x
+;; unexpected \\x
 ;; expecting decimal literal
 ```
-
