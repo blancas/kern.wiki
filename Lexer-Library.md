@@ -23,7 +23,7 @@ The following sample usage follows the Java language specifications; the parsers
 ```clojure
 (:input (parse trim "\\n\\n  XYZ"))  ;; (\\X \\Y \\Z)
 ```
-For any input text that may contain leading whitespace or comments, use the idiom `(>> trim p)`, which will leave the input ready for the parser *p*.
+For any text that may contain leading whitespace or comments, use the idiom `(>> trim p)`, which will leave the input ready for the parser *p*.
 ```clojure
 (run (>> trim (brackets (comma-sep dec-lit))) "[1,2,3,4,5,6,7,8,9,10]")
 ```
