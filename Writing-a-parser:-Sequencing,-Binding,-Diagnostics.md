@@ -26,7 +26,7 @@ You may have seen the usage of the sequencing parser `<*>`. As a reminder:
 ```clojure
 (run (<*> upper digit) "U2")  ;; [\\U \\2]
 ```
-While this works, it's difficult to grab the results when there's more input to parse. What we really need is a couple of things. One is a way to sequence helper parsers and access their results directly. The other is a way to prepare our parser's result value. The second one is easy: use the `return` parser, which is a parser-state constructor. The first one is done with special type of binding provided by the `bind` form the Kern core namespace.
+While this works, it's difficult to grab the results when there's more input to parse. What we really need is a couple of things. One is a way to sequence helper parsers and access their results directly. The other is a way to prepare our parser's result value. The second one is easy: use the `return` parser, which job is to return its argument (consuming no input). The first one is done with special type of binding provided by the `bind` form the Kern core namespace.
 
 Instead of listing a sequence of parsers, we use a syntax similar to that of `let`. To illustrate the sample above, we could do:
 ```clojure
@@ -42,6 +42,13 @@ This is similar to the above, but we specify that the result of the parser `uppe
     (return (str "first " x " then " y)))
   "U2")
 ;; "first U then 2"
+```
+The above evaluation shows how `bind` sets up a sequence of three parsers: `upper`, `digit` and `return`. It also shows how the parsed values of `upper` and `digit` are bound to x and y, respectively. Thus `bind` is similar to `let`, but its last form must be a parser (i.e., the last one in the sequence).
+```clojure
+(bind [v1 parser1 
+       v2 parser2
+       .. ...]
+  parserN)
 ```
 
 ## Parser funcall
