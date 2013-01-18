@@ -18,7 +18,10 @@ Because of differences between languages or even personal preferences, the lexer
 The library can be configured by setting any of the above fields in a definition record and calling a function that return the configured functions. To make this process easier, there are predefined namespaces with configurations that comply with C, Java, Haskell, and the Shell, plus a basic one that supports no comments.
 
 The following sample usage follows the Java language specifications; the parsers are in  `blancas.kern.lexer.java-style`. Note that most of these parsers are more capable versions of primitive parsers and combinators in the `blancas.kern.core` namespace. Though they look very similar, the lexer parsers skip over whitespace and comments, support line continuation, and can be case or non-case sensitive. We recommend that you use the lexer versions instead the more primitive ones.
-
+```clojure
+(use 'blancas.kern.core
+     'blancas.kern.lexer.java-style)
+```
 `trim` removes any leading whitespace and comments.
 ```clojure
 (:input (parse trim "\\n\\n  XYZ"))  ;; (\\X \\Y \\Z)
