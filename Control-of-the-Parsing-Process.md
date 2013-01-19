@@ -68,3 +68,18 @@ If we want to produce a parser that will also return the character read, then we
 (run choice "'o' true")  ;; [\\o true]
 (run choice "'x' 0xBA")  ;; [\\x 186]
 ```
+
+## Backtracking
+
+A common use of backtracking is to force the choice parser `<|>` evaluate the next parser if one fails having consumed input. In this example we read a float or a range. A float input works fine, but with a range input `float-num` makes `<|>` stop because it consumes digits:
+```clojure
+(run (<|> float-num (sep-by (<*> dot dot) dec-num)) "3.1416")  ;; 3.1416
+(run (<|> float-num (sep-by (<*> dot dot) dec-num)) "30..45")
+;; line 1 column 4
+;; unexpected \\.
+;; expecting digit
+```
+What we need is for `<|>` to evaluate the second parser from the start of the input. This is done by adding backtracking to `float-num`. Now when `float-num` fails because of the second dot, it shows no input consumed and thus the range parser can be tried:
+```clojure
+(run (<|> (<:> float-num) (sep-by (<*> dot dot) dec-num)) "30..45")  ;; [30 45]
+```
