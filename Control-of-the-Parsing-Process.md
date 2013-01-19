@@ -83,3 +83,18 @@ What we need is for `<|>` to evaluate the second parser from the start of the in
 ```clojure
 (run (<|> (<:> float-num) (sep-by (<*> dot dot) dec-num)) "30..45")  ;; [30 45]
 ```
+
+## Lookahead
+
+Another form of backtracking is an explicit check for a particular construct, maybe because we want to return a result of a specific type in each case. Using the `look-ahead` parser we can find out whether or not the input is a range and proceed accordingly.
+```clojure
+(def data
+  "Parses a float or a range."
+  (bind [v (look-ahead (<*> dec-num dot dot))]
+    (if (nil? v)
+      (bind [f float-num] (return {:type :FLOAT :value f}))
+      (bind [r (sep-by (<*> dot dot) dec-num)] (return {:type :RANGE :value r})))))
+
+(run data "3.1416")
+(run data "128..512")
+
