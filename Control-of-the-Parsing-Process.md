@@ -94,7 +94,8 @@ Another form of backtracking is an explicit check for a particular construct, ma
     (if (nil? v)
       (bind [f float-num] (return {:type :FLOAT :value f}))
       (bind [r (sep-by (<*> dot dot) dec-num)] (return {:type :RANGE :value r})))))
-
+look-ahead must not set :ok to false
 (run data "3.1416")
 (run data "128..512")
+```
 
