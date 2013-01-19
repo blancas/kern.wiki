@@ -29,7 +29,7 @@ A parser combinator takes one or more parsers and controls how, or whether, each
 ```clojure
 (run (<*> dec-num tab oct-num tab hex-num) "737\t747\tA340")  ;; [737 \\tab 487 \\tab 41792]
 ```
-`<:>` Look-ahead parser; on failure it returns the parser state as having consumed no input.
+`<:>` Backtracking parser; on failure it restores any consumed input.
 ```clojure
 (:input (parse (<:> float-num) "5005.a"))  ;; (\\5 \\0 \\0 \\5 \\. \\a)
 ```
