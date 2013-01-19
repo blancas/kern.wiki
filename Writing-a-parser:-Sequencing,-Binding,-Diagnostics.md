@@ -50,6 +50,15 @@ The above evaluation shows how `bind` sets up a sequence of three parsers: `uppe
        .. ...]
   parserN)
 ```
+If you're familiar with Haskell you may have noticed that this is corresponds to the `do` notation. Accordingly, the bind macro expands to the following:
+```clojure
+(>>= parser1 
+     (fn [v1]
+       (>>= parser2
+            (fn [v2]
+            ... (return (f v1 v2 ...))))))
+```
+There is usually no reason for using the lower-level `>>=` (*then*) parser except perhaps for more granularity during debugging.
 
 ## Parser funcall
 
