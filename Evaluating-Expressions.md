@@ -10,6 +10,9 @@ Expression parsers are located in the `blancas.kern.expr` namespace. `core` is a
      'blancas.kern.lexer.c-style
      'blancas.kern.expr)
 ```
+
+## Chain Left
+
 The combinator `chainl1` that takes two parsers as arguments; one is for reading operands and the other for reading operators. Actually, it can work on even a single operand, though it's not very useful:
 ```clojure
 (run (chainl1 dec-lit add-op) "99")  ;; 99
@@ -22,10 +25,21 @@ In this case, operands are just decimal literals parsed with `dec-lit`. Parser `
 ```clojure
 (run (chainl1 dec-lit add-op) "15 + 20 + 4 - 13")  ;; 26
 ```
-Since `chainl1` associates to the left, the above expression would be equivalent to:
+`chainl1` associates to the left, thus the above input expression would be equivalent to:
+
     ((15 + 20) + 4) - 13
+
 Another operator parser is `mul-op` for multiplication, division, and modulo (*, /, %).
 ```clojure
 (run (chainl1 dec-lit mul-op) "5 * 10 * 2 / 4")  ;; 25
 ```
+In the above call, all operators have the same precedence and the associativity is left to right:
 
+    ((5 * 10) * 2) / 4
+ 
+The combinator `chainl` works like `chainl1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
+```clojure
+(run (chainl dec-lit mul-op 737) "foo")  ;; 737
+```
+
+## Custom operator parsers
