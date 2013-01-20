@@ -83,7 +83,10 @@ Thus we should be mindful of the rules or conventions regarding operator associa
     a = b = c  ==  a = (b = c)
     b1 ? v1 : b2 ? v2 : v3  ==  b1 ? v1 : (b2 ? v2 : v3)
 
-For example, to comply with the above syntax for power, the sample grammar in [[Expression Evaluator]] defines the power operator like so:
+The combinator `chainr` works like `chainr1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
 ```clojure
-(def power (chainr1 unary pow-op))
+(run (chainr float-lit add-op 3.1416) "xyz")  ;; 3.1416
 ```
+
+## Unary Prefix and Postfix
+
