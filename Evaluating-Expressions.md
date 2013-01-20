@@ -42,4 +42,47 @@ The combinator `chainl` works like `chainl1` but takes a default value. This par
 (run (chainl dec-lit mul-op 737) "foo")  ;; 737
 ```
 
-## Custom operator parsers
+## Custom Operator Parsers
+
+You may write your own parser for infix binary operators. For example, we may define *%%* as a *percent* operator; the first operand is the amount and the second is the ratio. (Note than *%* is already used by the predefined `mul-op` parser for *modulo*.)
+```clojure
+(defn percent-fun [n x]
+  "Computes x percent of n."
+  (quot (* n x) 100))
+
+(def percent-op
+  "Parses the percent operator %%."
+  (bind [c (times 2 (sym \%))] (return percent-fun)))
+
+(run (chainl1 dec-lit percent-op) "300 %% 20")  ;; 60
+```
+
+## Chain Right
+
+The combinator `chainr1` works like `chainl1` but associates to the right. For associative operators, like addition and multiplication, this makes no difference.
+```clojure
+(run (chainr1 dec-lit add-op) "5 + 8 + 10")  ;; 23
+(run (chainr1 dec-lit mul-op) "5 * 8 * 10")  ;; 400
+```
+`chainr1` parsers the input expressions grouping operands starting from the right.
+
+    5 + (8 + 10)
+    5 * (8 * 10)
+
+There is a big difference, however, for operators that are not associative, like subtraction and division. In the following examples `chainr1` gives the wrong result:
+```clojure
+(run (chainl1 dec-lit add-op) "15 - 8 - 2")  ;;  5 --> (15 - 8) - 2 = 7 - 2 = 5
+(run (chainr1 dec-lit add-op) "15 - 8 - 2")  ;;  9 --> 15 - (8 - 2) = 15 - 6 = 9
+
+(run (chainl1 dec-lit mul-op) "48 / 12 / 2")  ;;  2 --> (48 / 12) / 2 = 4 / 2 = 2
+(run (chainr1 dec-lit mul-op) "48 / 12 / 2")  ;;  8 --> 48 / (12 / 2) = 48 / 6 = 8
+```
+The power operator (^), though, is right associative, and so are others like the conditional expression (?) operator in C and Java.
+
+    a ^ b ^ c == a ^ (b ^ c)
+    foo = (a > b) ? v1 : ( (x < y) ? v2 : v3 );
+
+To comply with the above syntax, the sample grammar in defines the power operator like so:
+```clojure
+(def power (chainr1 unary pow-op))
+```
