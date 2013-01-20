@@ -4,7 +4,7 @@ The expressions supported by Kern are binary infix, and unary prefix and postfix
 
 In this tutorial we'll cover parsers of the first form. There are two dimensions for evaluating an expression. One is precedence, which determines which operators evaluate first, the typical case being multiplication and division running before addition and subtraction. The other is associativity, which determines how the operations are grouped. We start with associativity as it is the simpler case.
 
-Expression parsers are located in the `blancas.kern.expr` namespace.
+Expression parsers are located in the `blancas.kern.expr` namespace. `core` is always needed; `c-style` provides lexer parsers that skip over whitespace and comments.
 ```clojure
 (use 'blancas.kern.core
      'blancas.kern.lexer.c-style
@@ -18,3 +18,14 @@ It starts paying off when we have a binary operator.
 ```clojure
 (run (chainl1 dec-lit add-op) "3 + 4")  ;; 7
 ```
+In this case, operands are just decimal literals parsed with `dec-lit`. Parser `add-op` (for additive operators) accepts a plus or minus sign and returns the corresponding Clojure function to be applied on the operands. `chainl1` owes its name to three reasons. One, it will chain operations as it find more to work on; two, associates to the left; three, it expects to read at least one operand. In the current example we can chain addition and subtraction:
+```clojure
+(run (chainl1 dec-lit add-op) "15 + 20 + 4 - 13")  ;; 26
+```
+Since `chainl1` associates to the left, the above expression would be equivalent to:
+    ((15 + 20) + 4) - 13
+Another operator parser is `mul-op` for multiplication, division, and modulo (*, /, %).
+```clojure
+(run (chainl1 dec-lit mul-op) "5 * 10 * 2 / 4")  ;; 25
+```
+
