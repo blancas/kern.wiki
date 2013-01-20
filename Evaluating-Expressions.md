@@ -88,5 +88,20 @@ The combinator `chainr` works like `chainr1` but takes a default value. This par
 (run (chainr float-lit add-op 3.1416) "xyz")  ;; 3.1416
 ```
 
-## Unary Prefix and Postfix
+## Unary Prefix and Postfix Operators
 
+Parsing prefix and postfix operators works in a similar way to the binary operators, including the ability to chain them. The predefined operator parser `uni-op` supports prefix logical negation (!) and unary minus (-). There are no predefined postfix operator parsers.
+
+The combinator `prefix1` that takes two parsers as arguments; one is for reading operands and the other for reading operators. Like `chainl1`, it can work on even a single operand:
+```clojure
+(run (prefix1 dec-lit uni-op) "99")  ;; 99
+```
+The prefix operators can be parsed on single or chained applications.
+```clojure
+(run (prefix1 dec-lit uni-op) "-100")  ;; -100
+(run (prefix1 dec-lit uni-op) "--100")  ;; 100
+```
+The combinator `prefix` works like `prefix1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
+```clojure
+(run (prefix float-lit uni-op 3.1416) "xyz")  ;; 3.1416
+```
