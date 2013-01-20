@@ -78,6 +78,7 @@ There is a big difference, however, for operators that are not associative, like
 (run (chainr1 dec-lit mul-op) "48 / 12 / 2")  ;;  8 --> 48 / (12 / 2) = 48 / 6 = 8
 ```
 Thus we should be mindful of the rules or conventions regarding operator associativity. `chainr1` is necessary for operators that are well-known to associate to the right, like power (^), assignment (=), and conditional expressions (?).
+
     a ^ b ^ c  ==  a ^ (b ^ c)
     a = b = c  ==  a = (b = c)
     b1 ? v1 : b2 ? v2 : v3  ==  b1 ? v1 : (b2 ? v2 : v3)
