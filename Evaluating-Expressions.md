@@ -83,6 +83,10 @@ Thus we should be mindful of the rules or conventions regarding operator associa
     a = b = c  ==  a = (b = c)
     b1 ? v1 : b2 ? v2 : v3  ==  b1 ? v1 : (b2 ? v2 : v3)
 
+The predefined `pow-op` parser supports the power-of (^) operator. According to convention we use `chainr1` to make it associate to the right.
+```clojure
+(run (chainr1 dec-lit pow-op) "10^2^3")  ;; 1.0E8
+```
 The combinator `chainr` works like `chainr1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
 ```clojure
 (run (chainr float-lit add-op 3.1416) "xyz")  ;; 3.1416
@@ -104,4 +108,14 @@ The prefix operators can be parsed on single or chained applications.
 The combinator `prefix` works like `prefix1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
 ```clojure
 (run (prefix float-lit uni-op 3.1416) "xyz")  ;; 3.1416
+```
+To illustrate the use of postfix opertors, we can define one similar to C's increment. Note that `postfix1` allows the chaining of operations.  
+```clojure
+(def plus-one (bind [op (times 2 (sym \+))] (return inc)))
+(run (postfix1 dec-lit plus-one) "5++")  ;; 6
+(run (postfix1 dec-lit plus-one) "5++++")  ;; 7
+```
+The combinator `postfix` works like `postfix1` but takes a default value. This parser works in cases where the input expression is optional. If no operand is found in the input, the default value is returned.
+```clojure
+(run (postfix dec-lit plus-one -1) "xyz")  ;; -1
 ```
