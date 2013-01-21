@@ -129,9 +129,9 @@ We've seen how associativity determines how subexpressions are grouped. We'll no
 ```
 Parser `main` is the main parser, the one we use in the `run` function. It doesn't read operands directly, but relies on its subordinate parser `sub`, which will either read a single operand and return it, or read subexpression and evaluate them, and then return the result. Since the sub-parser is closer to the operands, its operands work first and therefore have higher precedence.
 ```clojure
-(run main "3 * 4 + 2 * 5")  ;; 2
+(run main "3 * 4 + 2 * 5")  ;; 22
 ```
-From the above example we can extract some simple rules to enforce operator precedence:
+From the above example we can extract some simple rules to enforce operator precedence (see the sample grammar in [[Expression evaluator]].)
 
 * Declare sub-parsers from highest to lower precedence.
 * The parser with the highest precedence should read the operands.
@@ -142,5 +142,5 @@ What if we wanted to evaluate the above example with the same precedence? We'd u
 ```clojure
 (def calc (chainl1 dec-lit (<|> add-op mul-op)))
 
-(run calc "3 * 4 + 2 * 5")  ;; 70
+(run calc "3 * 4 + 2 * 5")  ;; 70 --> 3 * 4 = 12; 12 + 2 = 14; 14 * 5 = 70
 ```
