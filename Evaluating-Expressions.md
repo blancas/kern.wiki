@@ -119,3 +119,28 @@ The combinator `postfix` works like `postfix1` but takes a default value. This p
 ```clojure
 (run (postfix dec-lit plus-one -1) "xyz")  ;; -1
 ```
+
+## Operator Precedence
+
+We've seen how associativity determines how subexpressions are grouped. We'll now determine how some operators have precedence over others (i.e., bind the operands tighter). A typical example is multiplication having precedence over addition; thus we expect `3 * 4 + 2 * 5` to evaluate to 22. The way to specify that `*` evaluates first is to make it a subordinate expression. This way its result must be obtained before the main expression can be fully evaluated.
+```clojure
+(def sub (chainl1 dec-lit mul-op))
+(def main (chainl1 sub add-op))
+```
+Parser `main` is the main parser, the one we use in the `run` function. It doesn't read operands directly, but relies on its subordinate parser `sub`, which will either read a single operand and return it, or read subexpression and evaluate them, and then return the result. Since the sub-parser is closer to the operands, its operands work first and therefore have higher precedence.
+```clojure
+(run main "3 * 4 + 2 * 5")  ;; 2
+```
+From the above example we can extract some simple rules to enforce operator precedence:
+
+* Declare sub-parsers from highest to lower precedence.
+* The parser with the highest precedence should read the operands.
+* Each parser should reference the one with the next higher precedence.
+* The parser with the lowest precedence as the main one.
+
+What if we wanted to evaluate the above example with the same precedence? We'd use a single parser.
+```clojure
+(def calc (chainl1 dec-lit (<|> add-op mul-op)))
+
+(run calc "3 * 4 + 2 * 5")  ;; 70
+```
