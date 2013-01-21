@@ -8,9 +8,9 @@
 
 ## Tutorials
 
-* [[Writing a parser: Sequencing, Binding, Diagnostics]]
+* [[Writing a Parser: Sequencing, Binding, Diagnostics]]
 * [[Control of the Parsing Process]]
-* [[Evaluating expressions]]
+* [[Parsing Expressions for Evaluation]]
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
