@@ -60,6 +60,16 @@ If you're familiar with Haskell you may have noticed that this is corresponds to
 ```
 There is usually no reason for using the lower-level `>>=` (*then*) parser except perhaps for more granularity during debugging.
 
+Note that in the above descriptions `parser1` and `parser2` are actually expressions that evaluate to a parser, and not necessarily only references to a `def`ed parser. Also, each expression can use previous bindings. So we may, for example, use conditional expressions in bindings.
+```clojure
+(def condbind (bind [x letter
+                     y (if (= x \U) digit letter)]
+                (return [x y])))
+
+(run condbind "U2")  ;; [\\U \\2]
+(run condbind "OS")  ;; [\\O \\S]
+```
+
 ## Parser funcall
 
 We now have enough to get started writing our parser. First the name:
