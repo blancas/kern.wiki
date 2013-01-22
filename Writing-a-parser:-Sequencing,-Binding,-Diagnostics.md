@@ -58,7 +58,7 @@ If you're familiar with Haskell you may have noticed that this is corresponds to
             (fn [v2]
             ... (return (f v1 v2 ...))))))
 ```
-There is usually no reason for using the lower-level `>>=` (*then*) parser except perhaps for more granularity during debugging.
+There is usually no reason for using the lower-level `>>=` ("then") parser except perhaps for more granularity during debugging.
 
 Note that in the above descriptions `parser1` and `parser2` are actually expressions that evaluate to a parser, and not necessarily only references to a `def`ed parser. Also, each expression can use previous bindings. So we may, for example, use conditional expressions in bindings.
 ```clojure
