@@ -11,6 +11,7 @@
 * [[Writing a Parser: Sequencing, Binding, Diagnostics]]
 * [[Control of the Parsing Process]]
 * [[Parsing Expressions for Evaluation]]
+* [[Parsing Expressions for Interpretation]]
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
