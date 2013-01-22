@@ -142,3 +142,16 @@ What if we wanted to evaluate the above example with the same precedence? We'd u
 
 (run calc "3 * 4 + 2 * 5")  ;; 70 --> 3 * 4 = 12; 12 + 2 = 14; 14 * 5 = 70
 ```
+
+## Forward References
+
+Expressions are inherently recursive and thus a common situation is to parse a full expression as part of the sub-expression with the highest precedence. Consider an extension to the example above that adds sub-expressions in parenthesis.
+```clojure
+(declare main)
+(def fact (<|> dec-lit (parens (fwd main))))
+(def sub  (chainl1 fact mul-op))
+(def main (chainl1 sub add-op))
+
+(run main "5 * (3 + 7) * 2")  ;; 100
+```
+Declaring `main` beforehand is not enough for the definition of `fact`; we must call main with `(fwd main)`. That is because we are working with `def`s, which evaluate their expressions immediately. The `fwd` macro delays the call until `fact` is used. 
