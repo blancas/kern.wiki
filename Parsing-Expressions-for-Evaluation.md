@@ -11,7 +11,7 @@ Expression parsers are located in the `blancas.kern.expr` namespace. `core` is a
 
 ## Chain Left
 
-The combinator `chainl1` that takes two parsers as arguments; one is for reading operands and the other for reading operators. Actually, it can work on even a single operand, though it's not very useful:
+The combinator `chainl1` that takes two parsers as arguments; one is for reading operands and the other for reading operators. Actually, it can work on even a single operand, which will be important when we discuss precedence, since reading operands is delegated to sub-expressions.
 ```clojure
 (run (chainl1 dec-lit add-op) "99")  ;; 99
 ```
