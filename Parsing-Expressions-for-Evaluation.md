@@ -109,7 +109,7 @@ The combinator `prefix` works like `prefix1` but takes a default value. This par
 ```
 To illustrate the use of postfix opertors, we can define one similar to C's increment. Note that `postfix1` allows the chaining of operations.  
 ```clojure
-(def plus-one (bind [op (times 2 (sym \+))] (return inc)))
+(def plus-one (bind [op (times 2 (sym \\+))] (return inc)))
 (run (postfix1 dec-lit plus-one) "5++")  ;; 6
 (run (postfix1 dec-lit plus-one) "5++++")  ;; 7
 ```
