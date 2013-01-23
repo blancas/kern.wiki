@@ -59,7 +59,7 @@ To illustrate the above, the following code uses capitalization in some messages
 ```
 After this call, code that uses the above keys will show the new text. `i18n-merge` will merge the supplied map into the current text table, which is mutable and therefore calls to this function are cumulative. The argument can be any map. It returns the value of the merge map.
 
-`i18n` works as a getter or setter for a specific key. If called with a key, it returns its associated string value or nil if the key is not found. If called with a key and a value, it will add them as a new entry.
+`i18n` works as a getter or setter for a specific key. If called with a key, it returns its associated string value or nil if the key is not found. If called with a key and a value, it will add them as a new entry. 
 ```clojure
 (i18n :unexpected)  ;; "Unexpected %s"
 (i18n :over)  ;; "Game Over"
@@ -70,4 +70,37 @@ After this call, code that uses the above keys will show the new text. `i18n-mer
 (i18n :over)  ;; "The End"
 (i18n :none)  ;; "None"
 ```
+`ftm` takes a key whose value contains a string format according to [java.util.Formatter](http://docs.oracle.com/javase/6/docs/api/java/util/Formatter.html#syntax), and any number of additional values. It returns the resulting formatted string.
+```clojure
+(fmt :unexpected "foo")  ;; "Unexpected foo"
+(fmt :err-pos "helloworld.c " 130 5) ;; "helloworld.c line 130 column 5\n"
+```
+`di18n` works like `i18n` but its result is delayed and not immediately evaluated. This is necessary in parsers written as a `def` because this form evaluates the var's value at the moment of declaration, which is too soon. Some arguments may not be available until the parser runs; or you may want to have the choice of overriding the text later. 
+```clojure
+(di18n :unexpected)  ;; #<Delay@4ec1429c: :pending>
+```
+As a rule of thumb, if you define a parser with `def` use `di18n`; if you de fine a parser with `defn` use `i18n`. Note that `di18n` works as a getter but not as a setter.
+```clojure
+(def letter-1
+  "Reads a letter."
+  (<?> (satisfy #(Character/isLetter %)) (di18n :letter)))
 
+(i18n :good "a good letter")
+(defn letter-x [x]
+  "Expects letter x."
+  (<?> (satisfy #(= x %)) (i18n :good))) ;; specify what's expected
+
+(run letter-1 "1")
+;; line 1 column 1
+;; Unexpected \1
+;; Expecting letter
+
+(run (letter-x \x) "2")
+;; line 1 column 1
+;; Unexpected \2
+;; Expecting a good letter
+```
+`dfmt` works like `ftm` but its result is delayed for the same reasons as `di18n`. Regarding when to use it, the same rules of thumb apply to this function as for `di18n` above.
+```clojure
+(fmt :unexpected "foo")  ;; #<Delay@6f628b8d: :pending>
+```
