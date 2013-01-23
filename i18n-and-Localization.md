@@ -42,7 +42,7 @@ The functions described below are in the `blancas.kern.i18n` namespace.
 (use 'blancas.kern.core
      'blancas.kern.i18n)
 ```
-To illustrate the above, the following code uses capitalization in some messages, and adds several entries to the map:
+To illustrate the above, the following code uses capitalization in some messages, and adds three entries to the map:
 ```clojure
 (def custom
   { :unexpected   "Unexpected %s"
