@@ -5,6 +5,7 @@
 * [[Simple Numeric Parsers]]
 * [[Parser Combinators]]
 * [[Lexer Library]]
+* [[i18n and Localization]]
 
 ## Tutorials
 
