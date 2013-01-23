@@ -86,6 +86,7 @@ As a rule of thumb, if you define a parser with `def` use `di18n`; if you de fin
   (<?> (satisfy #(Character/isLetter %)) (di18n :letter)))
 
 (i18n :good "a good letter")
+
 (defn letter-x [x]
   "Expects letter x."
   (<?> (satisfy #(= x %)) (i18n :good))) ;; specify what's expected
