@@ -13,7 +13,7 @@
 * [[Control of the Parsing Process]]
 * [[Parsing Expressions for Evaluation]]
 * [[Parsing Expressions for Interpretation]]
-* [[Working with Parser State]]
+* [[Working with Parser State]]: Words Location and Frequency
 
 ## Sample Parsers
 These are links to the sample parsers in `src/main/resources`.
