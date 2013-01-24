@@ -2,6 +2,11 @@ Kern parsers are pure functions that can model mutable state by using a techniqu
 
 In this tutorial we'll work with the parser position and user state. The program should read a text and produce a list of tokens, one per word. Each token is a map with four values: a word, the line, the column, and the word's current frequency within the text. The final result will be the map of words and their frequencies.
 
+The functions to be used below are in the `blancas.kern.core` and `blancas.kern.lexer.basic` namespaces.
+```clojure
+(use 'blancas.kern.core
+     'blancas.kern.lexer.basic)
+```
 We define a word as a group of alphanumeric characters that starts with a letter and is delimited by punctuation or any other symbol. A simple method is to try to read as many words as possible using the construct `(many1 identifier)`. Being a lexer parser, `identifier` consumes any whitespace after the word, but will stop at the first punctuation or special symbol, so we follow that by skipping multiple such characters.
 ```clojure
 (def punct
