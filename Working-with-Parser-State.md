@@ -71,13 +71,13 @@ Note that parser `tokens` now uses `<$>` to apply the function `flatten` on the 
 ;;  {:word "is", :line 1, :col 5, :count 1}
 ;;  {:word "the", :line 1, :col 8, :count 1}
 ;;  {:word "time", :line 1, :col 11, :count 1}
-;;  {:word "the", :line 1, :col 18, :count 2}
-;;  {:word "time", :line 1, :col 22, :count 2}
-;;  {:word "is", :line 1, :col 27, :count 2}
-;;  {:word "now", :line 1, :col 29, :count 2}
-;;  {:word "or", :line 1, :col 35, :count 1}
-;;  {:word "is", :line 1, :col 38, :count 3}
-;;  {:word "it", :line 1, :col 40, :count 1})
-;;  {"it" 1, "or" 1, "time" 2, "the" 2, "is" 3, "now" 2}
+;;  {:word "the", :line 2, :col 2, :count 2}
+;;  {:word "time", :line 2, :col 6, :count 2}
+;;  {:word "is", :line 2, :col 11, :count 2}
+;;  {:word "now", :line 2, :col 13, :count 2}
+;;  {:word "or", :line 2, :col 19, :count 1}
+;;  {:word "is", :line 2, :col 22, :count 3}
+;;  {:word "it", :line 2, :col 24, :count 1})
+;; {"it" 1, "or" 1, "time" 2, "the" 2, "is" 3, "now" 2}
 ```
 The call to `run` above has two more arguments, one to identify the source and the other to provide the initial user state. We get the tokens with their position and count at the time they were parsed; then we get the value of the resulting user state with the word frequencies.
