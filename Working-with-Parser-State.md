@@ -17,7 +17,7 @@ We define a word as a group of alphanumeric characters that starts with a letter
   "Parses words, optionally followed by symbols."
   (many1 (<< (many1 identifier) (many punct))))
 
-(run tokens "now is the time, the time is now; or is it?")
+(run tokens "now is the time,\n the time is now; or is it?")
 ;; [["now" "is" "the" "time"] ["the" "time" "is" "now"] ["or" "is" "it"]]
 ```
 Parser `tokens` repeats many times the reading of a compound parser that reads one or more words and then zero or more symbols. Since we're not interested in the punctuation and symbols we use the combinator `<<`, which only keeps the result of the first parser. The result is a vector of vectors because, due to punctuation, words are parsed in multiple calls to `<<`.
@@ -33,7 +33,7 @@ We'll start producing tokens as maps by wrapping the parser `identifier` in a ne
   "Parses words, optionally followed by symbols."
   (<$> flatten (many1 (<< (many1 make-token) (many punct)))))
 
-(run tokens "now is the time, the time is now; or is it?")
+(run tokens "now is the time,\n the time is now; or is it?")
 ;; ({:word "now", :line 1, :col 1}
 ;;  {:word "is", :line 1, :col 5}
 ;;  {:word "the", :line 1, :col 8}
@@ -67,7 +67,7 @@ Note that parser `tokens` now uses `<$>` to apply the function `flatten` on the 
   "Parses words, optionally followed by symbols."
   (<$> flatten (many1 (<< (many1 make-token) (many punct)))))
 
-(run tokens "now is the time, the time is now; or is it?" "test" {})
+(run tokens "now is the time,\n the time is now; or is it?" "test" {})
 ;; ({:word "now", :line 1, :col 1, :count 1}
 ;;  {:word "is", :line 1, :col 5, :count 1}
 ;;  {:word "the", :line 1, :col 8, :count 1}
