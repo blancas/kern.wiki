@@ -15,7 +15,7 @@ We define a word as a group of alphanumeric characters that starts with a letter
 (run tokens "now is the time, the time is now; or is it?")
 ;; [["now" "is" "the" "time"] ["the" "time" "is" "now"] ["or" "is" "it"]]
 ```
-Parser `tokens` repeats many times the reading of a compound parser that reads one or more words and then zero or more symbols. Since we're not interested in the punctuation and symbols we use parser `<<`, which only keeps the result of the first parser. The result is a vector of vectors because, due to punctuation, words are parsed in multiple calls to the `<<` parser.
+Parser `tokens` repeats many times the reading of a compound parser that reads one or more words and then zero or more symbols. Since we're not interested in the punctuation and symbols we use the combinator `<<`, which only keeps the result of the first parser. The result is a vector of vectors because, due to punctuation, words are parsed in multiple calls to `<<`.
 
 We'll start producing tokens as maps by wrapping the parser `identifier` in a new one that creates a map. Note the use of `get-position`, a function that assigns the parser's *position* to the variable p.
 ```clojure
