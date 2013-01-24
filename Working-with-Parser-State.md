@@ -38,14 +38,13 @@ We'll start producing tokens as maps by wrapping the parser `identifier` in a ne
 ;;  {:word "is", :line 1, :col 5}
 ;;  {:word "the", :line 1, :col 8}
 ;;  {:word "time", :line 1, :col 11}
-;;  {:word "the", :line 1, :col 18}
-;;  {:word "time", :line 1, :col 22}
-;;  {:word "is", :line 1, :col 27}
-;;  {:word "now", :line 1, :col 29}
-;;  {:word "or", :line 1, :col 35}
-;;  {:word "is", :line 1, :col 38}
-;;  {:word "it", :line 1, :col 40})
-
+;;  {:word "the", :line 2, :col 2}
+;;  {:word "time", :line 2, :col 6}
+;;  {:word "is", :line 2, :col 11}
+;;  {:word "now", :line 2, :col 13}
+;;  {:word "or", :line 2, :col 19}
+;;  {:word "is", :line 2, :col 22}
+;;  {:word "it", :line 2, :col 24})
 ```
 Note that parser `tokens` now uses `<$>` to apply the function `flatten` on the result, so we get the tokens as a single list. What remains is to keep a count of each word using `modify-state` and also get the word's frequency in each token by using `get-state`. The function that updates the counts must consider the case when the word is not in the map yet.
 ```clojure
