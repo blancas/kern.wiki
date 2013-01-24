@@ -11,7 +11,7 @@ We define a word as a group of alphanumeric characters that starts with a letter
 ```clojure
 (def punct
   "Reads punctuation or special symbols."
-  (one-of "~!@#$%^&*()_-=+[]{}\\|;:<>,./?"))
+  (one-of "~!@#$%^&*()_-=+[]{}\\\\|;:<>,./?"))
 
 (def tokens
   "Parses words, optionally followed by symbols."
