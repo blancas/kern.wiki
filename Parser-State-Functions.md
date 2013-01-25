@@ -6,7 +6,7 @@ The state functions are located in the `blancas.kern.core` namespace.
 (use 'blancas.kern.core)
 ```
 
-`get-state` obtains the user state from the parser state record. This value may have been placed there from the evaluation function (e.g. `run` or `value`) or a call to `put-state`. This can be any kind of value. Since this is technically a *parser*, we obtain the result as if it came from the input.
+`get-state` obtains the user state from the parser state record. This value may have been placed there from the evaluation function (e.g. `run` or `value`) or a call to `put-state`. This can be any kind of value. Since this is technically a *parser*, we obtain the result as if it were parsed from the input, namely as the :value field in the parser state record.
 ```clojure
 (value (bind [x get-state] (return x)) "input" "testing" {:foo :bar})
 ;; {:foo :bar}
