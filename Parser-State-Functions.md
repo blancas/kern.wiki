@@ -49,7 +49,7 @@ This sample reads the first word and then gets the input, which is the rest of t
 ;; 1984
 ```
 
-`get-position` obtains the position record as a parsed value.
+`get-position` obtains the position record as a parsed value. This record has three fields: :src, :line, and :col.
 ```clojure
 (value (bind [_ (field* " ") 
               x get-position] 
