@@ -6,6 +6,7 @@
 * [[Parser Combinators]]
 * [[Lexer Library]]
 * [[i18n and Localization]]
+* [[Parser State Functions]]
 
 ## Tutorials
 
