@@ -1,5 +1,10 @@
 A parser combinator takes one or more parsers and controls how, or whether, each parser is applied for the intended work. Kern's predefined combinators provide generic functionality like sequencing, repetition, selection, and bracketing.
 
+We first load the Kern `core` namespace.
+```clojure
+(use 'blancas.kern.core)
+```
+
 `skip-ws` skips all whitespace characters at the start of the input text.
 ```clojure
 (run (skip-ws letter) "\t \n x")  ;; \\x
