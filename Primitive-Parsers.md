@@ -1,5 +1,10 @@
 Primitive parsers process a single character or word at the very start of the input text. These parsers are building the blocks of the more elaborate predefined parsers and those built by client code. Typically they're arguments in calls to parser combinators. The following sample usage uses `run` for easy testing at the repl; thus the result after the semicolons is what the function prints, not what it returns.
 
+We first load the Kern `core` namespace.
+```clojure
+(use 'blancas.kern.core)
+```
+
 `return` always succeeds, producing the supplied value.
 ```clojure
 (run (return "foo") "xyz")  ;; "foo"
