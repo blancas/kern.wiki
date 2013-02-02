@@ -5,7 +5,7 @@ We first load the Kern `core` namespace.
 (use 'blancas.kern.core)
 ```
 
-`value` runs a parser and returns the parsed value, as opposed to a parser record type. At a minimum, it takes a parser and a string; optionally can take a string that describes the input (e.g. a filename) and an arbitrary value to be used by sub-parsers. The calls on this page illustrate this usage.
+`value` runs a parser and returns the parsed value, as opposed to a parser record type. At a minimum, it takes a parser and a string; optionally can take a string that describes the input (e.g. a filename) and an arbitrary value to be used by sub-parsers. The calls on this page illustrate the usage of this function.
 
 `dec-num` parsers a decimal integer and returns a boxed long.
 ```clojure
