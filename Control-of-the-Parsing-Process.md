@@ -1,6 +1,11 @@
 When we have multiple data objects to extract from a text, it is useful to break the parsing job into smaller pieces; both for modularity and for identifying any patterns of repetition. What keeps a parser going are its subordinate parsers working on repeating patterns in the text, which may vary from single characters to complex constructs. Kern offers various combinators that will apply one or more parsers as long as they succeed, such as `many`, `sep-by`, `comma-sep`, `semi-sep` and several others.
 
-Let's start with this simple text: /Users/blancas/dev/tools. The result should be a list of path segments and we'll ignore things like root directory or trailing slashes. The repeating pattern is straight-forward: a slash and a name. Since we don't need the slash, we use the `>>` operator, which applies all its parsers but only returns the result of the last one:
+The following will load the Kern `core` and  C-style `lexer` namespaces.
+```clojure
+(use '[blancas.kern.core]
+     '[blancas.kern.lexer.c-style])
+```
+Let's start with this simple text: `"/Users/blancas/dev/tools"`. The result should be a list of path segments and we'll ignore things like root directory or trailing slashes. The repeating pattern is straight-forward: a slash and a name. Since we don't need the slash, we use the `>>` operator, which applies all its parsers but only returns the result of the last one:
 ```clojure
 (>> (sym \\/) (field "/"))
 
