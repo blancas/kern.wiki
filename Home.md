@@ -1,4 +1,4 @@
-## User Guide
+## Kern User Guide
 
 * [[Getting Started]]
 * [[Primitive Parsers]]
