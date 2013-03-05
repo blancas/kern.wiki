@@ -67,13 +67,13 @@ If something goes wrong `run` will display one or more error messages.
 ```clojure
 (run (<*> letter letter digit) "abc")
 ;; line 1 column 3
-;; unexpected \c
+;; unexpected \\c
 ;; expecting digit
 ```
 The combinator `<*>` applies the given parsers in sequence and returns a vector with the corresponding results. This call failed because the letter c doesn't match the parser `digit`. The proper input fixes the problem.
 ```clojure
 (run (<*> letter letter digit) "os8")
-;; [\o \s \8]
+;; [\\o \\s \\8]
 ```
 The string *abc* may be parsed whole or per-character as needed.
 ```clojure
@@ -99,11 +99,11 @@ Function `print-error` takes the parser state record and prints error messages l
   (when-not (:ok st)
     (print-error st)))
 ;; line 1 column 1
-;; unexpected \x
+;; unexpected \\x
 ;; expecting digit
 ```
 Function `value` works similarly to `parse` but returns the `:value` field of the resulting state record. If there is an error it returns nil. There's no similar function for file input, but you can just do `(value p (slurp "file"))`.
 ```clojure
 (value (many letter) "qwerty")
-;; [\q \w \e \r \t \y]
+;; [\\q \\w \\e \\r \\t \\y]
 ```
