@@ -71,7 +71,7 @@ We first load the Kern `core` namespace.
 ```clojure
 (run (sym* \x) "x")  ;; \\x
 ```
-`sym-` accepts a specific character; not case-sensitive.
+`sym-` accepts a specific character; not case-sensitive. The that the parser returns the character specified to `sum-`, not the character from the input.
 ```clojure
 (run (sym- \\x) "X")  ;; \\x
 ```
