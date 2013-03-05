@@ -53,7 +53,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 ```
 `none-of` succeeds if the next character is not in the supplied string.
 ```clojure
-(run (one-of "$@*") "#ref")  ;; \\#
+(run (none-of "$@*") "#ref")  ;; \\#
 ```
 `token` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
 ```clojure
