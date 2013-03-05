@@ -41,15 +41,15 @@ We first load the Kern `core` namespace.
 ```
 `white-space` accepts a whitespace character.
 ```clojure
-(run white-space "\t")  ;; \\tab
+(run white-space "\\t")  ;; \\tab
 ```
 `space` accepts a space character.
 ```clojure
-(run space " ")  ;; \space
+(run space " ")  ;; \\space
 ```
 `tab` accepts a tab character.
 ```clojure
-(run tab "\t")  ;; \\tab
+(run tab "\\t")  ;; \\tab
 ```
 `digit` accepts a decimal digit character \\0 to \\9.
 ```clojure
@@ -73,7 +73,7 @@ We first load the Kern `core` namespace.
 ```
 `sym-` accepts a specific character; not case-sensitive.
 ```clojure
-(run (sym* \x) "X")  ;; \\x
+(run (sym- \\x) "X")  ;; \\x
 ```
 `token*` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
 ```clojure
@@ -113,7 +113,7 @@ We first load the Kern `core` namespace.
 ```
 `new-line*` succeeds if the next character is \\n.
 ```clojure
-(run new-line* "\n/**/") ;; \\newline
+(run new-line* "\\n/**/") ;; \\newline
 ```
 `eof` succeeds if the input sequence is empty.
 ```clojure
