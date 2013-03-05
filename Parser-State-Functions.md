@@ -1,4 +1,4 @@
-The parser state is make up of the input text, the position record, and a single value supplied by client code. The position record contains a string to identify the input (e.g. a filename), line and column numbers. The following functions are used just like parsers but the work on the state. Kern has no mutable state; these are all pure functions.
+The parser state is made up of the input text, the position record, and a single value supplied by client code. The position record contains a string to identify the input (e.g. a filename), line and column numbers. The following functions are used just like parsers but the work on the state. Kern has no mutable state; these are all pure functions.
 
 The state functions are located in the `blancas.kern.core` namespace.
 
