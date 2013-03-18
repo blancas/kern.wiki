@@ -3,7 +3,7 @@
 #### Fixes
 * Parser ending with (many p) may result in :empty as true.
 * Haskell-style identifier parser not using :identifier-start configuration.
-* Functions (parser-file) and (run-f) ignoreing encoding argument.
+* Functions (parser-file) and (run-f) ignoring encoding argument.
 
 #### Enhancements
 * Allow reserved words to act as delimiters.
