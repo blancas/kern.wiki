@@ -1,3 +1,6 @@
+### Release 0.6.1
+* Added profiles to lein project; removed samples from distribution jar.
+
 ### Release 0.6.0
 
 #### Fixes
