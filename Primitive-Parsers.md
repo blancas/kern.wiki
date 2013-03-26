@@ -129,5 +129,5 @@ We first load the Kern `core` namespace.
 ```
 `split` splits the input text on whitespace.
 ```clojure
-(run split "Now is the time")  ;; ["Now" "is" "the" time"]
+(run split "Now is the time")  ;; ["Now" "is" "the" "time"]
 ```
