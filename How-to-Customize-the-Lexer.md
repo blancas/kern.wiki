@@ -18,6 +18,8 @@ Kern offers predefined customizations for several language styles, which are pla
 * `blancas.kern.lexer.java-style`
 * `blancas.kern.lexer.shell-style`
 
+### Intended Customizations
+
 We'll now describe how to customize the lexer by using the HOC interpreter as an illustration. The goal is to change the lexer parsers to get the following language features:
 
 * Enter comments in pascal-style: (* comment *).
