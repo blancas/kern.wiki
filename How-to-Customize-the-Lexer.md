@@ -31,7 +31,16 @@ There's no need to create a separate namespace for the lexer parsers. Since we w
 
 ### Custom Settings
 
-The following definition extends the basic record `basic-def` with the values that corresponds to the requirements listed above.
+The following definition extends the basic record `basic-def` with the values that corresponds to the requirements listed above. 
+
+The namespace declaration loads the Kern Core and Lexer libraries.
+
+```clojure
+(ns customhoc
+  (:use [blancas.kern core expr]
+        [clojure.string :only (upper-case)])
+  (:require [blancas.kern.lexer :as lex]))
+```
 
 ```clojure
 (def hoc-style
