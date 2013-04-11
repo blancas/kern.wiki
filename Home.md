@@ -7,6 +7,7 @@
 * [[Lexer Library]]
 * [[i18n and Localization]]
 * [[Parser State Functions]]
+* [[How to Customize the Lexer]]
 
 ## Tutorials
 
