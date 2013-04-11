@@ -18,14 +18,14 @@ Kern offers predefined customizations for several language styles, which are pla
 * `blancas.kern.lexer.java-style`
 * `blancas.kern.lexer.shell-style`
 
-We'll now describe how to customize the lexer by changing the HOC interpreter as follows:
+We'll now describe how to customize the lexer by using the HOC interpreter as an illustration. The goal is to change the lexer parsers to get the following language features:
 
 * Enter comments in pascal-style: (* comment *).
 * Comments may be nested.
 * Reserve the words used in statements.
 * Make the language not case-sensitive.
 
-There's no need to create a separate namespace for lexer. Since we're not be using all, we can make the changes within the HOC program itself. So instead of importing lexers from a predefined namespace, we'll follow a simple three-step process: (1) fill-in the settings, (2) make the lexers, and (3) define the lexers as local vars for easy access.
+There's no need to create a separate namespace for the lexer parsers. Since we're not be using all of the parsers, the changes are small and thus we can make them within the HOC program itself. So instead of importing parsers from a predefined namespace, we'll follow a simple three-step process: (1) fill-in the settings, (2) make the lexers, and (3) define the lexers as local vars for easy access.
 
 ### Custom Settings
 
