@@ -13,6 +13,7 @@ Because of differences between languages or even personal preferences, the lexer
 <tr><td>case-sensitive</td><td>Whether tokens are case-sensitive; a boolean.</td></tr>
 <tr><td>line-continuation</td><td>A parser for the token that concatenates two lines.</td></tr>
 <tr><td>trim-newline</td><td>Treats newline character(s) as whitespace.</td></tr>
+<tr><td>leading-sign</td><td>Whether numbers accept an optional leading sign.</td></tr>
 </table>
 
 The library can be configured by setting any of the above fields in a definition record and calling a function that return the configured functions. To make this process easier, there are predefined namespaces with configurations that comply with C, Java, Haskell, and the Shell, plus a basic one that supports no comments.
