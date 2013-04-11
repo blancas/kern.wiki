@@ -1,4 +1,4 @@
-The library of lexers parser may be customized on the following properties:
+The library of lexer parsers may be customized on the following properties:
 
 * Delimiters for multi-line comments.
 * Start of a single-line comment.
