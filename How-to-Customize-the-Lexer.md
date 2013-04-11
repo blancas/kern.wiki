@@ -25,7 +25,7 @@ We'll now describe how to customize the lexer by using the HOC interpreter as an
 * Reserve the words used in statements.
 * Make the language not case-sensitive.
 
-There's no need to create a separate namespace for the lexer parsers. Since we're not be using all of the parsers, the changes are small and thus we can make them within the HOC program itself. So instead of importing parsers from a predefined namespace, we'll follow a simple three-step process: (1) fill-in the settings, (2) make the lexers, and (3) define the lexers as local vars for easy access.
+There's no need to create a separate namespace for the lexer parsers. Since we won't be using all of the parsers, the changes are small and thus we can make them within the HOC program itself. So instead of importing parsers from a predefined namespace, we'll follow a simple three-step process: (1) fill-in the settings, (2) make the lexers, and (3) define the lexers as local vars for easy access.
 
 ### Custom Settings
 
