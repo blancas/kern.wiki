@@ -4,7 +4,7 @@
 * [[Primitive Parsers]]
 * [[Simple Numeric Parsers]]
 * [[Parser Combinators]]
-* [[Lexer Library]]
+* [[The Lexer Library]]
 * [[i18n and Localization]]
 * [[Parser State Functions]]
 * [[How to Customize the Lexer]]
