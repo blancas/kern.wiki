@@ -20,7 +20,7 @@ Kern offers predefined customizations for several language styles, which are pla
 
 ### Intended Customizations
 
-We'll now describe how to customize the lexer by using the HOC interpreter as an illustration. The goal is to change the lexer parsers to get the following language features:
+We'll now describe how to customize the lexer by using the [HOC interpreter](https://github.com/blancas/kern/blob/master/src/main/resources/hoc.clj) as an illustration. The goal is to change the lexer parsers to get the following language features:
 
 * Enter comments in pascal-style: (* comment *).
 * Comments may be nested.
@@ -106,4 +106,4 @@ FACTorial(6)
 
 ### The Source Code
 
-All of the code is available in the program [CustomHoc](https://github.com/blancas/kern/blob/master/src/main/resources/customhoc.clj). The sample HOC program is [custom-fact](https://github.com/blancas/kern/blob/master/src/main/resources/custom-fact.hoc). If you want to keep the lexer definitions in a separate namespace, the file [custom_lexer](https://github.com/blancas/kern/blob/master/src/main/resources/custom_lexer.clj) shows how this can be done. In this case, the main program would **require** or **use** the namespace.
+All of the code is available in the program [customhoc.clj](https://github.com/blancas/kern/blob/master/src/main/resources/customhoc.clj). The sample HOC program is [custom-fact.hoc](https://github.com/blancas/kern/blob/master/src/main/resources/custom-fact.hoc). If you want to keep the lexer definitions in a separate namespace, the file [custom_lexer.clj](https://github.com/blancas/kern/blob/master/src/main/resources/custom_lexer.clj) shows how this can be done. In this case, the main program would **require** or **use** the namespace.
