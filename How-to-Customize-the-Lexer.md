@@ -104,4 +104,6 @@ Func factorial() {
 FACTorial(6)
 ```
 
-All of the code is available in the program [CustomHoc]() and [custom-fact]().
+### The Source Code
+
+All of the code is available in the program [CustomHoc](https://github.com/blancas/kern/blob/master/src/main/resources/customhoc.clj). The sample HOC program is [custom-fact](https://github.com/blancas/kern/blob/master/src/main/resources/custom-fact.hoc). If you want to keep the lexer definitions in a separate namespace, the file [custom_lexer](https://github.com/blancas/kern/blob/master/src/main/resources/custom_lexer.clj) shows how this can be done. In this case, the main program would **require** or **use** the namespace.
