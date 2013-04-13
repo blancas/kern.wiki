@@ -27,3 +27,6 @@ These are links to the sample parsers in `src/main/resources`.
 * [[JSON Data reader|https://github.com/blancas/kern/blob/master/src/main/resources/json.clj]]
 * [[Localization to Spanish|https://github.com/blancas/kern/blob/master/src/main/resources/local.clj]]
 * [[Record declaration|https://github.com/blancas/kern/blob/master/src/main/resources/spec.clj]]
+
+The [[Eisen lexer and parser|https://github.com/blancas/eisen/blob/master/src/main/clojure/blancas/eisen/parser.clj]] are the front-end of a programming language intended for practical use.
+
