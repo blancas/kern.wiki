@@ -146,3 +146,27 @@ Sometimes is necessary to use forward declarations for parsers. See  a typical c
 
 `fwd` is a macro that delays the evaluation of a parser until runtime, as opposed to compile-time in `def` declarations. This idiom is done in two parts: using `declare p` and then `(fwd p)`.
  
+The [[JSON Sample|https://github.com/blancas/kern/blob/master/src/main/resources/json.clj]] simplifies the example in the Readme page and shows two uses of the forward-declared parser `jvalue`.
+
+The program uses a forward declaration for the recursive parser `jvalue`.
+
+```clojure
+(declare jvalue)
+```
+
+The Array production must just `fwd` because the `def` declarations are evaluated during compilation.
+
+```clojure
+(def array
+  "Parses the rule:  array := '[' (jvalue (',' jvalue)*)* ']'"
+  (brackets (comma-sep (fwd jvalue))))
+```
+
+But an exception can be made when such as parser is not the first one in a `bind` expression, as it ends up in a nested function and thus we can write:
+
+```clojure
+(def pair
+  "Parses the rule:  pair := String ':' jvalue"
+  (bind [f string-lit _ colon v jvalue]
+    (return [f v])))
+```
