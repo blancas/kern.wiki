@@ -139,3 +139,10 @@ We first load the Kern `core` namespace.
 ```clojure
 (run (<+> letter (many alpha-num)) "a177")  ;; "a177"
 ```
+
+### Forward References
+
+Sometimes is necessary to use forward declarations for parsers. See  a typical case in the [[evaluation of expressions|https://github.com/blancas/kern/wiki/Parsing-Expressions-for-Evaluation#forward-references]]. Using `def` to define parser makes for a cleaner syntax but it makes the parsers evaluate immediately, which could cause an *unbound var* error. To avoid that error we wrap the parser with `fwd`.
+
+`fwd` is a macro that delays the evaluation of a parser until runtime, as opposed to compile-time in `def` declarations. This idiom is done in two parts: using `declare p` and then `(fwd p)`.
+ 
