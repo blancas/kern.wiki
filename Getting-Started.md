@@ -107,3 +107,23 @@ Function `value` works similarly to `parse` but returns the `:value` field of th
 (value (many letter) "qwerty")
 ;; [\\q \\w \\e \\r \\t \\y]
 ```
+
+## Parsing Data
+
+With regard to data as a string or data files, Kern will do more work that necessary as it keeps track of token locations and possible error diagnostics. With text that is strictly serialized data, as opposed to a language-like input, we may want to treat its parsing as just pass or fail, and diagnose later as needed, in exchange for a performance improvement that may range between two and three times better.
+
+`parse-data` is a function that works like `parse` but whose diagnostic is limited to the value of the `:ok` field. Use it for serialized data that most of the time won't generate parsing errors. Here we use the [[JSON Sample| as an example.
+
+```clojure
+(load "json")
+(ns json)
+(parse-data jvalue (slurp "src/main/resources/tweet.json"))
+;; #blancas.kern.core.PState{ ... }
+```
+
+`parse-data-file` is a function that works like `parse-file` but whose diagnostic is limited to the value of the `:ok` field. Use it for serialized data that most of the time won't generate parsing errors.
+
+```clojure
+(parse-data-file jvalue "src/main/resources/tweet.json")
+;; #blancas.kern.core.PState{ ... }
+```
