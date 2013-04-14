@@ -156,7 +156,7 @@ Expressions are inherently recursive and thus a common situation is to parse a f
 ```
 Declaring `main` beforehand is not enough for the definition of `fact`; we must call main with `(fwd main)`. That is because we are working with `def`s, which evaluate their expressions immediately. The `fwd` macro delays the call to main so that `def` uses its name but not its value.
 
-An exception to this rule is when a forward-declared parser ends up in a nested function, which is the case whenever such parser is not the first one inside a `bind` macro. Thus we may write, for example:
+An exception to this rule is when a forward-declared parser ends up in a nested function, which is the case whenever such parser is not the first one inside a `bind` macro. Thus we may write, for example, the Pair production in the [[JSON Sample|https://github.com/blancas/kern/blob/master/src/main/resources/json.clj]]:
 
 ```clojure
 (def pair (bind [f string-lit _ colon v json]
