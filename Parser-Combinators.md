@@ -140,6 +140,13 @@ We first load the Kern `core` namespace.
 (run (<+> letter (many alpha-num)) "a177")  ;; "a177"
 ```
 
+`search` applies the supplied parser, repeatedly traversing the input, until it finds the target text or it finds the end of the input. It is intended for extracting data from unstructured text, like similar facilities for regular expressions.
+
+```clojure
+(run (search dec-num) "Designated equiptment is a 787, coming soon.")
+;; 787
+```
+
 ### Forward References
 
 Sometimes is necessary to use forward declarations for parsers. See  a typical case in the [[evaluation of expressions|https://github.com/blancas/kern/wiki/Parsing-Expressions-for-Evaluation#forward-references]]. Using `def` to define parser makes for a cleaner syntax but it makes the parsers evaluate immediately, which could cause an *unbound var* error. To avoid that error we wrap the parser with `fwd`.
