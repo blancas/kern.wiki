@@ -110,7 +110,7 @@ Function `value` works similarly to `parse` but returns the `:value` field of th
 
 ## Parsing Data
 
-With regard to data as a string or data files, Kern will do more work that necessary as it keeps track of token locations and possible error diagnostics. With text that is strictly serialized data, as opposed to a language-like input, we may want to treat its parsing as just pass or fail, and diagnose later as needed, in exchange for a performance improvement that may range between two and three times better, sometimes even more.
+With regard to data as a string or data files, Kern will do more work that necessary as it keeps track of token locations and possible error diagnostics. With text that is strictly serialized data, as opposed to a language-like input, we may want to treat its parsing as just pass or fail, and diagnose later as needed, in exchange for a considerable performance improvement, from twice as fast to sometimes several times faster.
 
 `parse-data` is a function that works like `parse` but whose diagnostic is limited to the value of the `:ok` field. Use it for serialized data that most of the time won't generate parsing errors. Here we use code from the [[JSON Sample|https://github.com/blancas/kern/blob/master/src/main/resources/json.clj]]:
 
