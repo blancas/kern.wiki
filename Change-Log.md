@@ -1,3 +1,11 @@
+### Release 0.7.0
+
+* New parser: `(search p)`. Applies p traversing any input as necessary.
+* New parser: `parse-data`. Like `parse` but with diagnostics disabled for faster parsing.
+* New parser: `parse-data-file`. Like `parse-file` but with diagnostics disabled.
+* New lexer configuration: `leading-sign`. Default true: numbers accept a leading +/- sign.
+* Various performance improvements for Character parsers and `parse-file`.
+
 ### Release 0.6.1
 * Added profiles to lein project; removed samples from distribution jar.
 
