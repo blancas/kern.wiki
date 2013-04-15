@@ -4,7 +4,7 @@
 * New parser: `parse-data`. Like `parse` but with diagnostics disabled for faster parsing.
 * New parser: `parse-data-file`. Like `parse-file` but with diagnostics disabled.
 * New lexer configuration: `leading-sign`. Default true: numbers accept a leading +/- sign.
-* Various performance improvements for Character parsers and `parse-file`.
+* Various performance improvements for `parse-file` and parsers that compare characters.
 
 ### Release 0.6.1
 * Added profiles to lein project; removed samples from distribution jar.
