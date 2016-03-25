@@ -1,3 +1,8 @@
+### Release 1.0.0:
+
+* Updated dependencies.
+* Fixed a name-collision warning.
+
 ### Release 0.7.0
 
 * New parser: `parse-data`. Like `parse` but with diagnostics disabled for faster parsing.
