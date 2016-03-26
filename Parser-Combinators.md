@@ -51,6 +51,10 @@ We first load the Kern `core` namespace.
 ;; unexpected \\1
 ;; expecting letter
 ```
+`<+>` applies one or more parsers; then flattens and concatenates their results into a string.
+```clojure
+(run (<+> letter (many alpha-num)) "a177")  ;; "a177"
+```
 `optional` succeeds if the supplied parser succeeds or if it fails consuming no input.
 ```clojure
 (run (<+> (optional (sym* \-)) dec-num) "-45")  ;; "-45" optional succeeds
@@ -134,10 +138,6 @@ We first load the Kern `core` namespace.
 `many-till` applies a parser zero or more times while trying a second one until it fails. `many-till`, however, always succeeds.
 ```clojure
 (run (many-till letter digit) "abcdefg9")  ;; [\\a \\b \\c \\d \\e \\f \\g]
-```
-`<+>` applies one or more parsers; then flattens and concatenates their results into a string.
-```clojure
-(run (<+> letter (many alpha-num)) "a177")  ;; "a177"
 ```
 
 `search` applies the supplied parser, repeatedly traversing the input, until it finds the target text or it finds the end of the input. It is intended for extracting data from unstructured text, like similar facilities for regular expressions.
