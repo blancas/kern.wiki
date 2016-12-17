@@ -1,3 +1,9 @@
+### Release 1.1.0:
+
+* Fixed issue #13: times failed to parse once.
+* Fixed <+> when using a single parser.
+* Reduced the arity of <*> to 1 allowing for 1+ parsers to be applied, adding this missing flexibility.
+
 ### Release 1.0.0:
 
 * Updated dependencies.
