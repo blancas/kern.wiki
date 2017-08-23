@@ -5,14 +5,14 @@ Parsers are high-order functions that are applied indirectly to the input text. 
 Loading the library with `use` makes it easier if you'll be typing. Now let's parse a digit:
 ```clojure
 (run digit "123")
-;; \\1
+;; \1
 ```
 `run` prints the result of the parsing; the rest of the input is left unprocessed. You can look at the parser state with the `run*` function:
 ```clojure
 (run* digit "123")
-;; {:input (\\2 \\3),
+;; {:input (\2 \3),
 ;;  :pos {:src "", :line 1, :col 2},
-;;  :value \\1,
+;;  :value \1,
 ;;  :ok true,
 ;;  :empty false,
 ;;  :user nil,
@@ -33,9 +33,9 @@ Loading the library with `use` makes it easier if you'll be typing. Now let's pa
 The full form of both `run` functions take an additional name for the input and a value, for use by a custom parser.
 ```clojure
 (run* digit "123" "repl" {:foo 1 :bar 2})
-;; {:input (\\2 \\3),
+;; {:input (\2 \3),
 ;;  :pos {:src "repl", :line 1, :col 2},
-;;  :value \\1,
+;;  :value \1,
 ;;  :ok true,
 ;;  :empty false,
 ;;  :user {:foo 1, :bar 2},
@@ -47,12 +47,12 @@ $ cat file
 abc
 
 (runf letter "file")
-;; \\a
+;; \a
 
 (runf* letter "file")
-;; {:input (\\b \\c \\newline),
+;; {:input (\b \c \newline),
 ;;  :pos {:src "file", :line 1, :col 2},
-;;  :value \\a,
+;;  :value \a,
 ;;  :ok true,
 ;;  :empty false,
 ;;  :user nil,
@@ -61,24 +61,24 @@ abc
 Instead of taking a string, these functions take a filename and an optional encoding. The default encoding is UTF-8, so the above `runf` call is the same as:
 ```clojure
 (runf letter "file" "UTF-8")
-;;  \\a
+;;  \a
 ```
 If something goes wrong `run` will display one or more error messages.
 ```clojure
 (run (<*> letter letter digit) "abc")
 ;; line 1 column 3
-;; unexpected \\c
+;; unexpected \c
 ;; expecting digit
 ```
 The combinator `<*>` applies the given parsers in sequence and returns a vector with the corresponding results. This call failed because the letter c doesn't match the parser `digit`. The proper input fixes the problem.
 ```clojure
 (run (<*> letter letter digit) "os8")
-;; [\\o \\s \\8]
+;; [\o \s \8]
 ```
 The string *abc* may be parsed whole or per-character as needed.
 ```clojure
 (run (many letter) "abc")
-;; [\\a \\b \\c]
+;; [\a \b \c]
 (run (token* "abc") "abc")
 ;; "abc"
 ```
@@ -99,13 +99,13 @@ Function `print-error` takes the parser state record and prints error messages l
   (when-not (:ok st)
     (print-error st)))
 ;; line 1 column 1
-;; unexpected \\x
+;; unexpected \x
 ;; expecting digit
 ```
 Function `value` works similarly to `parse` but returns the `:value` field of the resulting state record. If there is an error it returns nil. There's no similar function for file input, but you can just do `(value p (slurp "file"))`.
 ```clojure
 (value (many letter) "qwerty")
-;; [\\q \\w \\e \\r \\t \\y]
+;; [\q \w \e \r \t \y]
 ```
 
 ## Parsing Data
