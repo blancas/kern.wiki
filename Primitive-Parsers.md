@@ -113,7 +113,7 @@ We first load the Kern `core` namespace.
 ```
 `new-line*` succeeds if the next character is \n.
 ```clojure
-(run new-line* "\\n/**/") ;; \newline
+(run new-line* "\n/**/") ;; \newline
 ```
 `eof` succeeds if the input sequence is empty.
 ```clojure
