@@ -18,14 +18,14 @@ We first load the Kern `core` namespace.
 ```
 `satisfy` applies the supplied predicate on the first character in the input, which determines success or failure.
 ```clojure
-(run (satisfy #(= \\x %)) "xyz")  ;; \\x
-(run (satisfy #(= \\x %)) "Z")
+(run (satisfy #(= \x %)) "xyz")  ;; \x
+(run (satisfy #(= \x %)) "Z")
 ;; line 1 column 1
-;; unexpected \\Z
+;; unexpected \Z
 ```
 `any-char` accepts the next character in the input.
 ```clojure
-(run any-char "x")  ;; \\x
+(run any-char "x")  ;; \x
 ```
 `letter` accepts any lowercase or uppercase letter.
 ```clojure
