@@ -29,51 +29,51 @@ We first load the Kern `core` namespace.
 ```
 `letter` accepts any lowercase or uppercase letter.
 ```clojure
-(run letter "z")  ;; \\z
+(run letter "z")  ;; \z
 ```
 `lower` accepts any lowercase letter.
 ```clojure
-(run lower "a")  ;; \\a
+(run lower "a")  ;; \a
 ```
 `upper` accepts any uppercase letter.
 ```clojure
-(run upper "M")  ;; \\M
+(run upper "M")  ;; \M
 ```
 `white-space` accepts a whitespace character.
 ```clojure
-(run white-space "\\t")  ;; \\tab
+(run white-space "\t")  ;; \tab
 ```
 `space` accepts a space character.
 ```clojure
-(run space " ")  ;; \\space
+(run space " ")  ;; \space
 ```
 `tab` accepts a tab character.
 ```clojure
-(run tab "\\t")  ;; \\tab
+(run tab "\t")  ;; \tab
 ```
-`digit` accepts a decimal digit character \\0 to \\9.
+`digit` accepts a decimal digit character \0 to \9.
 ```clojure
-(run digit "9")  ;; \\9
+(run digit "9")  ;; \9
 ```
-`hex-digit` accepts a hex digit character \\0 to \\9, \\A, \\B, \\C, \\D, \\E, \\F.
+`hex-digit` accepts a hex digit character \0 to \9, \A, \B, \C, \D, \E, \F.
 ```clojure
-(run hex-digit "F")  ;; \\F
+(run hex-digit "F")  ;; \F
 ```
-`oct-digit` accepts an octal digit character \\0 to \\7.
+`oct-digit` accepts an octal digit character \0 to \7.
 ```clojure
-(run oct-digit "7")  ;; \\7
+(run oct-digit "7")  ;; \7
 ```
 `alpha-num` accepts any letter or digit.
 ```clojure
-(run (many alpha-num) "9A")  ;; [\\9 \\A]
+(run (many alpha-num) "9A")  ;; [\9 \A]
 ```
 `sym*` accepts a specific character.
 ```clojure
-(run (sym* \x) "x")  ;; \\x
+(run (sym* \x) "x")  ;; \x
 ```
 `sym-` accepts a specific character; not case-sensitive. Note that you get the character specified to `sym-`, not the one from the input.
 ```clojure
-(run (sym- \\x) "X")  ;; \\x
+(run (sym- \x) "X")  ;; \x
 ```
 `token*` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
 ```clojure
@@ -105,19 +105,19 @@ We first load the Kern `core` namespace.
 ```
 `one-of*` accepts one of the characters in the supplied string.
 ```clojure
-(run (one-of* "xyz") "zap")  ;; \\z
+(run (one-of* "xyz") "zap")  ;; \z
 ```
 `none-of*` accepts any character other than those in the supplied string.
 ```clojure
-(run (none-of* "xyz") "foo")  ;; \\f
+(run (none-of* "xyz") "foo")  ;; \f
 ```
-`new-line*` succeeds if the next character is \\n.
+`new-line*` succeeds if the next character is \n.
 ```clojure
-(run new-line* "\\n/**/") ;; \\newline
+(run new-line* "\\n/**/") ;; \newline
 ```
 `eof` succeeds if the input sequence is empty.
 ```clojure
-(run (<*> letter digit eof) "U2") ;; [\\U \\2 nil]
+(run (<*> letter digit eof) "U2") ;; [\U \2 nil]
 ```
 `field*` parses an unquoted string delimited by any character in the supplied string.
 ```clojure
