@@ -24,7 +24,7 @@ By convention, Kern parsers that don't take any arguments are defined with `def`
 
 You may have seen the usage of the sequencing parser `<*>`. As a reminder:
 ```clojure
-(run (<*> upper digit) "U2")  ;; [\\U \\2]
+(run (<*> upper digit) "U2")  ;; [\U \2]
 ```
 While this works, it's difficult to grab the results when there's more input to parse. What we really need is a couple of things. One is a way to sequence helper parsers and access their results directly. The other is a way to prepare our parser's result value. The second one is easy: use the `return` parser, which job is to return its argument (consuming no input). The first one is done with special type of binding provided by the `bind` form the Kern core namespace.
 
@@ -66,8 +66,8 @@ Note that in the above descriptions `parser1` and `parser2` are actually express
                      y (if (= x \U) digit letter)]
                 (return [x y])))
 
-(run condbind "U2")  ;; [\\U \\2]
-(run condbind "OS")  ;; [\\O \\S]
+(run condbind "U2")  ;; [\U \2]
+(run condbind "OS")  ;; [\O \S]
 ```
 
 ## Parser funcall
