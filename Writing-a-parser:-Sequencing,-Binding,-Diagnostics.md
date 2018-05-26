@@ -122,8 +122,8 @@ We now have a working parser but error diagnostics can be improved. For example,
 ```clojure
 (run funcall "foo;")
 ;; line 1 column 4
-;; unexpected \\;
-;; expecting \\(
+;; unexpected \;
+;; expecting \(
 ```
 Though correct, the diagnostic could be more comprehensive and not too focused on the next character. With the combinator `<?>` is possible to override messages of the type *expecting ...* with a better description of the missing part. The requirement is that the parser has not consumed any input, which is the case here. To make our code modular, we'll parse the argument list in helper definition.
 ```clojure
