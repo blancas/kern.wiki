@@ -7,15 +7,15 @@ The following will load the Kern `core` and  C-style `lexer` namespaces.
 ```
 Let's start with this simple text: `"/Users/blancas/dev/tools"`. The result should be a list of path segments and we'll ignore things like root directory or trailing slashes. The repeating pattern is straight-forward: a slash and a name. Since we don't need the slash, we use the `>>` operator, which applies all its parsers but only returns the result of the last one:
 ```clojure
-(>> (sym \\/) (field "/"))
+(>> (sym \/) (field "/"))
 
-(run (>> (sym \\/) (field "/")) "/Users")  ;; "Users"
+(run (>> (sym \/) (field "/")) "/Users")  ;; "Users"
 ```
 Now we an define out operator by repeating the pattern:
 ```clojure
 (def path
   "Parses a path and produces a list of segments."
-  (many1 (>> (sym \\/) (field "/"))))
+  (many1 (>> (sym \/) (field "/"))))
 
 (run path "/Users/blancas/dev/tools")  ;; ["Users" "blancas" "dev" "tools"]
 ```
@@ -46,15 +46,15 @@ Writing parser is the process of creating a sequence of subordinate parsers. In 
   "Has a choice of a boolean or a hex number"
   (<*> char-lit (<|> bool-lit hex-lit)))
 
-(run choice "'z' true")  ;; [\\z true]
-(run choice "'z' 0xBA")  ;; [\\z 186]
+(run choice "'z' true")  ;; [\z true]
+(run choice "'z' 0xBA")  ;; [\z 186]
 ```
 Now suppose the choice depends on the actual char value: bool for vowels and hex for the rest. Instead of using the choice parser `<|>` we bind the value of the char and branch accordingly.
 ```clojure
 (def choice
   "Has a choice of a boolean or a hex number"
   (bind [c char-lit]
-    (if ({\\a 1 \\e 2 \\i 3 \\o 4 \\u 5} c)
+    (if ({\a 1 \e 2 \i 3 \o 4 \u 5} c)
       bool-lit 
       hex-lit)))
 
@@ -66,12 +66,12 @@ If we want to produce a parser that will also return the character read, then we
 (def choice
   "Has a choice of a boolean or a hex number"
   (bind [c char-lit]
-    (if ({\\a 1 \\e 2 \\i 3 \\o 4 \\u 5} c)
+    (if ({\a 1 \e 2 \i 3 \o 4 \u 5} c)
       (bind [b bool-lit] (return [c b])) 
       (bind [h hex-lit] (return [c h])))))
 
-(run choice "'o' true")  ;; [\\o true]
-(run choice "'x' 0xBA")  ;; [\\x 186]
+(run choice "'o' true")  ;; [\o true]
+(run choice "'x' 0xBA")  ;; [\x 186]
 ```
 
 ## Backtracking
@@ -81,7 +81,7 @@ A common use of backtracking is to force the choice parser `<|>` to evaluate the
 (run (<|> float-num (sep-by (<*> dot dot) dec-num)) "3.1416")  ;; 3.1416
 (run (<|> float-num (sep-by (<*> dot dot) dec-num)) "30..45")
 ;; line 1 column 4
-;; unexpected \\.
+;; unexpected \.
 ;; expecting digit
 ```
 What we need is for `<|>` to evaluate the second parser from the start of the input. This is done by adding backtracking to `float-num` like so: `(<:> float-num)`. Now when `float-num` fails because of the second dot, it shows no input consumed and thus the range parser can be tried:
