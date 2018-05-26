@@ -42,11 +42,11 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 
 `sym` parses the specified character; the comparison is case-sensitive.
 ```clojure
-(run (sym \\:) ":foo")  ;; \:
+(run (sym \:) ":foo")  ;; \:
 ```
 `new-line` parses a new-line character.
 ```clojure
-(run new-line "\\n")  ;; \newline
+(run new-line "\n")  ;; \newline
 ```
 `one-of` succeeds if the next character is in the supplied string.
 ```clojure
