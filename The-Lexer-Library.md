@@ -172,7 +172,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 (run (semi-sep1 dec-num) "1;2;3;4;5")  ;; [1 2 3 4 5]
 (run (semi-sep1 dec-num) "xyz")
 ;; line 1 column 1
-;; unexpected \\x
+;; unexpected \x
 ;; expecting decimal literal
 ```
 `comma-sep` applies the supplied parser zero or more times, skiping over separating commas.
@@ -185,6 +185,6 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 (run (comma-sep1 dec-num) "1,2,3,4,5")  ;; [1 2 3 4 5]
 (run (comma-sep1 dec-num) "xyz")
 ;; line 1 column 1
-;; unexpected \\x
+;; unexpected \x
 ;; expecting decimal literal
 ```
