@@ -69,11 +69,11 @@ The combinator `chainr1` works like `chainl1` but associates to the right. For a
 
 There is a big difference, however, for operators that are not associative, like subtraction and division. In the following examples `chainr1` gives the wrong result:
 ```clojure
-(run (chainl1 dec-lit add-op) "15 - 8 - 2") ;; 5 --> (15 - 8) - 2 = 7 - 2 = 5
-(run (chainr1 dec-lit add-op) "15 - 8 - 2") ;; 9 --> 15 - (8 - 2) = 15 - 6 = 9
+(run (chainl1 dec-lit add-op) "15 - 8 - 2") ;; 5 -> (15 - 8) - 2 = 7 - 2 = 5
+(run (chainr1 dec-lit add-op) "15 - 8 - 2") ;; 9 -> 15 - (8 - 2) = 15 - 6 = 9
 
-(run (chainl1 dec-lit mul-op) "48 / 12 / 2") ;; 2 --> (48 / 12) / 2 = 4 / 2 = 2
-(run (chainr1 dec-lit mul-op) "48 / 12 / 2") ;; 8 --> 48 / (12 / 2) = 48 / 6 = 8
+(run (chainl1 dec-lit mul-op) "48 / 12 / 2") ;; 2 -> (48 / 12) / 2 = 4 / 2 = 2
+(run (chainr1 dec-lit mul-op) "48 / 12 / 2") ;; 8 -> 48 / (12 / 2) = 48 / 6 = 8
 ```
 Thus we should be mindful of the rules or conventions regarding operator associativity. `chainr1` is necessary for operators that are well-known to associate to the right, like power (^), assignment (=), and conditional expressions (?).
 
