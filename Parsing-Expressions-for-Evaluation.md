@@ -159,14 +159,15 @@ Declaring `main` beforehand is not enough for the definition of `fact`; we must 
 An exception to this rule is when a forward-declared parser ends up in a nested function, which is the case whenever such parser is not the first one inside a `bind` macro. Thus we may write, for example, the Pair production in the [[JSON Sample|https://github.com/blancas/kern/blob/master/src/main/resources/json.clj]]:
 
 ```clojure
-(def pair (bind [f string-lit _ colon v json]
+(declare jvalue)
+(def pair (bind [f string-lit _ colon v jvalue]
             (return [f v])))
 ```
 
 Since the value `v` is bound as the third item, it's safe to just the `json` parser directly. That is not the case, though, for the JSON Array production:
 
 ```clojure
-(def array (brackets (comma-sep (fwd json))))
+(def array (brackets (comma-sep (fwd jvalue))))
 ```
 
 In this last case, `fwd` is necessary.
