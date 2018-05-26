@@ -104,7 +104,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 </table>
 
 ```clojure
-(run string-lit "\\"hello, world\\"")  ;; "hello, world"
+(run string-lit "\"hello, world\"")  ;; "hello, world"
 ```
 `dec-lit` parses a decimal number as a Long or BigInt depending on the magnitude or if it ends with N.
 ```clojure
