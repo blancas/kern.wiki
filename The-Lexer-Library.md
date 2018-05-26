@@ -26,7 +26,7 @@ The following sample usage follows the Java language specifications; the parsers
 
 `trim` removes any leading whitespace and comments.
 ```clojure
-(:input (parse trim "\\n\\n  XYZ"))  ;; (\\X \\Y \\Z)
+(:input (parse trim "\n\n  XYZ"))  ;; (\X \Y \Z)
 ```
 For any text that may contain leading whitespace or comments, use the idiom `(>> trim p)`, which will leave the input ready for the parser *p*.
 ```clojure
@@ -36,25 +36,25 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 ```
 `lexeme` applies the supplied parser; then calls `trim` on the input.
 ```clojure
-(:input (parse (lexeme digit) "9   0"))  ;; (\\0)
+(:input (parse (lexeme digit) "9   0"))  ;; (\0)
 ```
 *The rest of the parsers will skip any whitespace and comments after the input they consume.*
 
 `sym` parses the specified character; the comparison is case-sensitive.
 ```clojure
-(run (sym \\:) ":foo")  ;; \\:
+(run (sym \\:) ":foo")  ;; \:
 ```
 `new-line` parses a new-line character.
 ```clojure
-(run new-line "\\n")  ;; \\newline
+(run new-line "\\n")  ;; \newline
 ```
 `one-of` succeeds if the next character is in the supplied string.
 ```clojure
-(run (one-of "$@*") "@ref")  ;; \\@
+(run (one-of "$@*") "@ref")  ;; \@
 ```
 `none-of` succeeds if the next character is not in the supplied string.
 ```clojure
-(run (none-of "$@*") "#ref")  ;; \\#
+(run (none-of "$@*") "#ref")  ;; \#
 ```
 `token` parsers a specific sequence of characters, not necessarily delimited. If multiple target sequences are given they're tried in turn until one succeeds or the parser fails.
 ```clojure
@@ -91,7 +91,7 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 </table>
 
 ```clojure
-(run char-lit "'^'")  ;; \\^
+(run char-lit "'^'")  ;; \^
 ```
 `string-lit` parses a string literal according to the style setting. The common syntax is any number of characters (can be zero) in double quotes with common escape codes, plus additional escapes from each language.
 
@@ -148,19 +148,19 @@ For any text that may contain leading whitespace or comments, use the idiom `(>>
 ```
 `semi` accepts a semicolon.
 ```clojure
-(run semi "; /* end of stmt */")  ;; \\;
+(run semi "; /* end of stmt */")  ;; \;
 ```
 `comma` accepts a comma.
 ```clojure
-(run comma ", /* next! */")  ;; \\,
+(run comma ", /* next! */")  ;; \,
 ```
 `colon` accepts a colon.
 ```clojure
-(run colon ": /* here we go */")  ;; \\:
+(run colon ": /* here we go */")  ;; \:
 ```
 `dot` accepts a dot.
 ```clojure
-(run dot ". /* that's it */")  ;; \\.
+(run dot ". /* that's it */")  ;; \.
 ```
 `semi-sep` applies the supplied parser zero or more times, skiping over separating semicolons.
 ```clojure
