@@ -36,7 +36,7 @@ In the above sample we call `value` with a parser, some input, a label for testi
               x get-input] 
          (return x)) 
        "Now is the time")
-;; (\\space \\i \\s \\space \\t \\h \\e \\space \\t \\i \\m \\e)
+;; (\space \i \s \space \t \h \e \space \t \i \m \e)
 ```
 This sample reads the first word and then gets the input, which is the rest of the text.
 
