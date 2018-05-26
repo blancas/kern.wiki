@@ -109,7 +109,7 @@ The combinator `prefix` works like `prefix1` but takes a default value. This par
 ```
 To illustrate the use of postfix opertors, we can define one similar to C's increment. Note that `postfix1` allows the chaining of operations.  
 ```clojure
-(def plus-one (bind [op (times 2 (sym \\+))] (return inc)))
+(def plus-one (bind [op (times 2 (sym \+))] (return inc)))
 (run (postfix1 dec-lit plus-one) "5++")  ;; 6
 (run (postfix1 dec-lit plus-one) "5++++")  ;; 7
 ```
@@ -140,7 +140,7 @@ What if we wanted to evaluate the above example with the same precedence? We'd u
 ```clojure
 (def calc (chainl1 dec-lit (<|> add-op mul-op)))
 
-(run calc "3 * 4 + 2 * 5")  ;; 70 --> 3 * 4 = 12; 12 + 2 = 14; 14 * 5 = 70
+(run calc "3 * 4 + 2 * 5") ;; 70 -> 3 * 4 = 12; 12 + 2 = 14; 14 * 5 = 70
 ```
 
 ## Forward References
