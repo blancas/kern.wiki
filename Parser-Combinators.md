@@ -45,7 +45,7 @@ We first load the Kern `core` namespace.
 ```
 `many1` applies a parser one or more times until it fails. `many1` will fail if it can't apply the supplied parser at least once; otherwise it succeeds.
 ```clojure
-(run (many1 letter) "xyz")  ;; [\\x \\y \\z]
+(run (many1 letter) "xyz")  ;; [\x \y \z]
 (run (many1 letter) "123")
 ;; line 1 column 1
 ;; unexpected \1
